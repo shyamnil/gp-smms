@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ $title }} – {{ $gp->name }}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", sans-serif; font-size: 9px; color: #1f2937; margin: 0; padding: 0; }
+  .topline { height: 5px; background: #14532d; }
+  .topline span { display: block; width: 38%; height: 5px; background: #c2410c; }
+  .header { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .header td { vertical-align: middle; }
+  .emblem { width: 62px; }
+  .govt { text-align: center; }
+  .govt .state { font-size: 17px; font-weight: bold; color: #14532d; letter-spacing: .5px; }
+  .govt .dept { font-size: 11px; font-weight: bold; color: #1f2937; margin-top: 2px; }
+  .govt .app { font-size: 8px; color: #64748b; margin-top: 2px; }
+  .rule { border-top: 2px solid #14532d; margin: 8px 0 2px; }
+  .rule-thin { border-top: 1px solid #c2410c; margin-bottom: 9px; }
+  .gpbar { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 7px 10px; text-align: center; margin-bottom: 10px; }
+  .gpbar .gpname { font-size: 12px; font-weight: bold; color: #14532d; }
+  .gpbar .gpmeta { font-size: 8px; color: #475569; margin-top: 2px; }
+  .titlebox { text-align: center; margin: 8px 0 12px; }
+  .titlebox .title { font-size: 14px; font-weight: bold; color: #0f172a; text-transform: uppercase; letter-spacing: .4px; }
+  .titlebox .subtitle { font-size: 8.5px; color: #475569; margin-top: 3px; }
+  .meta { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 8px; color: #475569; }
+  .meta td { padding: 2px 0; }
+  .summary { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  .summary td { width: 25%; border: 1px solid #d1d5db; background: #f8fafc; padding: 6px; text-align: center; }
+  .summary .lbl { font-size: 7px; color: #64748b; text-transform: uppercase; letter-spacing: .3px; }
+  .summary .val { font-size: 11px; font-weight: bold; color: #14532d; margin-top: 2px; }
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data th { background: #14532d; color: #fff; font-size: 8px; text-align: left; padding: 6px 5px; border: 1px solid #14532d; }
+  table.data td { padding: 5px; border: 1px solid #cbd5e1; vertical-align: top; font-size: 8.3px; }
+  table.data tr:nth-child(even) td { background: #f8fafc; }
+  table.data tfoot td { font-weight: bold; background: #ecfdf5 !important; border-top: 2px solid #14532d; font-size: 9px; }
+  .empty { text-align: center; padding: 24px; color: #64748b; border: 1px dashed #cbd5e1; margin-top: 8px; }
+  .declaration { margin-top: 10px; font-size: 7.5px; color: #64748b; line-height: 1.5; }
+  .verify { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  .verify td { vertical-align: bottom; font-size: 8px; color: #334155; }
+  .verify .qr { text-align: right; }
+  .verify .qr img { width: 72px; height: 72px; }
+  .sign { text-align: center; padding-top: 28px; }
+  .sign .line { border-top: 1px solid #334155; width: 170px; margin: 0 auto 3px; }
+  .testmark { display: inline-block; margin-top: 5px; font-size: 7px; color: #b45309; border: 1px solid #f59e0b; background: #fffbeb; padding: 2px 5px; }
+  .footer { position: fixed; bottom: -24px; left: 0; right: 0; border-top: 1px solid #cbd5e1; padding-top: 4px; font-size: 7px; color: #64748b; }
+  .footer .left { float: left; width: 72%; }
+  .footer .right { float: right; width: 26%; text-align: right; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="topline"><span></span></div>
+<table class="header">
+  <tr>
+    <td style="width:16%"><img class="emblem" src="{{ public_path('images/wb-emblem.png') }}" alt="Government of West Bengal emblem"></td>
+    <td class="govt" style="width:68%">
+      <div class="state">GOVERNMENT OF WEST BENGAL</div>
+      <div class="dept">Panchayats and Rural Development Department</div>
+      <div class="app">GP-SMMS · Gram Panchayat Scheme Management System</div>
+    </td>
+    <td style="width:16%; text-align:right; font-size:7.5px; color:#64748b;">Official Report<br>Test Data</td>
+  </tr>
+</table>
+<div class="rule"></div><div class="rule-thin"></div>
+
+<div class="gpbar">
+  <div class="gpname">{{ $gp->name }} Gram Panchayat</div>
+  <div class="gpmeta">GP Code: {{ $gp->code }} &nbsp;|&nbsp; {{ $gp->block_name }} Block &nbsp;|&nbsp; {{ $gp->subdivision_name }} Sub-Division &nbsp;|&nbsp; {{ $gp->district_name }} District, West Bengal</div>
+</div>
+
+<div class="titlebox">
+  <div class="title">{{ $title }}</div>
+  <div class="subtitle">Financial Year: {{ $fy->name ?? 'All Financial Years' }} &nbsp;·&nbsp; Generated on {{ $generatedAt->format('d-m-Y H:i') }} IST</div>
+</div>
+
+<table class="meta">
+  <tr>
+    <td>Verification ID: <strong>{{ $verificationId }}</strong></td>
+    <td style="text-align:center">Prepared for: <strong>{{ $gp->name }} Gram Panchayat</strong></td>
+    <td style="text-align:right">Generated by: <strong>{{ $generatedBy }}</strong></td>
+  </tr>
+</table>
+
+@if(!empty($summary))
+<table class="summary"><tr>
+  @foreach($summary as $label => $value)
+    <td><div class="lbl">{{ $label }}</div><div class="val">{{ $value }}</div></td>
+  @endforeach
+</tr></table>
+@endif
+
+@if(count($rows) === 0)
+  <div class="empty">No published or authorised records are available for this selection.</div>
+@else
+<table class="data">
+  <thead><tr>@foreach($columns as $c)<th>{{ $c }}</th>@endforeach</tr></thead>
+  <tbody>
+    @foreach($rows as $row)
+      <tr>@foreach($row as $cell)<td>{{ $cell }}</td>@endforeach</tr>
+    @endforeach
+  </tbody>
+  @if(!empty($totals))
+  <tfoot><tr>@foreach($columns as $i => $c)<td>{{ $i === 0 ? 'TOTAL' : ($totals[$c] ?? '') }}</td>@endforeach</tr></tfoot>
+  @endif
+</table>
+@endif
+
+<table class="verify">
+  <tr>
+    <td style="width:34%">
+      <div class="sign">
+        <div class="line"></div>
+        Pradhan / Authorised Signatory<br>{{ $gp->name }} Gram Panchayat
+      </div>
+    </td>
+    <td style="width:38%; text-align:center; vertical-align:bottom;">
+      <div class="testmark">DEVELOPMENT / TEST DATA – NOT A GOVERNMENT RECORD</div>
+      <div style="margin-top:6px; font-size:7.5px; color:#64748b; line-height:1.5;">
+        This report is generated by GP-SMMS. It contains sample data for development and testing.<br>
+        Verify authenticity with the report verification ID or QR code.
+      </div>
+    </td>
+    <td class="qr" style="width:28%; vertical-align:bottom;">
+      <img src="{{ $qr }}" alt="Report verification QR code"><br>
+      Scan to verify
+    </td>
+  </tr>
+</table>
+
+<div class="footer">
+  <div class="left">Panchayats and Rural Development Department, Government of West Bengal · GP-SMMS v{{ config('gp.version') }} · Helpdesk {{ config('gp.helpdesk') }} · {{ config('gp.helpdesk_email') }}</div>
+  <div class="right">Verification ID: {{ $verificationId }}</div>
+</div>
+
+<script type="text/php">
+if (isset($pdf)) {
+    $font = $fontMetrics->getFont("DejaVu Sans", "normal");
+    $y = $pdf->get_height() - 28;
+    $pdf->page_text(268, $y, "Page {PAGE_NUM} of {PAGE_COUNT}", $font, 7.5, [100, 116, 139]);
+}
+</script>
+</body>
+</html>

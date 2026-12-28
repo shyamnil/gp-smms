@@ -1,0 +1,23 @@
+# Local runtime and toolchains
+.runtime/
+.apt/
+
+# Delivered archive
+GP-SMMS-project.zip
+
+# Dependencies and build caches
+backend/vendor/
+frontend/node_modules/
+mobile/*/.dart_tool/
+mobile/*/build/
+mobile/*/android/.gradle/
+mobile/*/android/.kotlin/
+
+# Runtime uploads (recreated by the database seeder)
+backend/public/uploads/
+
+# TypeScript build cache
+frontend/tsconfig.tsbuildinfo
+
+# Large APK builds (shared separately, outside git)
+builds/

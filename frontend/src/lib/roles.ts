@@ -1,0 +1,13 @@
+export const roleRank: Record<string, number> = { super_admin: 1, state_admin: 2, district_admin: 3, subdivision_admin: 4, block_admin: 5, gp_admin: 6, inspection_user: 7 };
+export const isInspector = (role?: string) => role === 'inspection_user';
+export const canManageUsers = (role?: string) => !!role && ['super_admin', 'state_admin', 'district_admin', 'subdivision_admin', 'block_admin'].includes(role);
+export const canApprovePlan = (role?: string) => !!role && ['super_admin', 'state_admin', 'district_admin', 'subdivision_admin', 'block_admin', 'gp_admin'].includes(role);
+export const canTechnical = (role?: string) => !!role && ['super_admin', 'state_admin', 'district_admin', 'subdivision_admin', 'block_admin'].includes(role);
+export const canWorkOrder = (role?: string) => !!role && !['inspection_user'].includes(role);
+export const canVerifyProgress = (role?: string) => !!role && ['super_admin', 'state_admin', 'district_admin', 'subdivision_admin', 'block_admin', 'gp_admin'].includes(role);
+export const canAssignInspection = (role?: string) => !!role && ['super_admin', 'state_admin', 'district_admin', 'subdivision_admin', 'block_admin'].includes(role);
+export const canReviewInspection = (role?: string) => canAssignInspection(role);
+export const canProcessPayment = (role?: string) => canAssignInspection(role);
+export const canManageFunds = (role?: string) => role === 'state_admin' || role === 'super_admin';
+export const canSetThresholds = canManageFunds;
+export const canManageGp = (role?: string) => !!role && role !== 'inspection_user';
