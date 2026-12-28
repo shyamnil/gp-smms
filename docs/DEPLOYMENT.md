@@ -149,30 +149,162 @@ For a sub-path deployment (e.g., `/gp-smms/`) set Vite `base` accordingly and ad
 7. Open `http://localhost:3000`. Laravel's `php artisan serve` must listen on `127.0.0.1:8000` for the Vite proxy.
 
 ### 5.2 Windows with XAMPP/Apache (LAN server)
-- Copy the project to `C:\xampp\htdocs\gp-smms`.
-- Enable `mod_rewrite`, `mod_proxy`, `mod_proxy_http`, `mod_headers`, `mod_ssl` in `httpd.conf`.
-- Build the frontend (`npm run build`) and point a virtual host DocumentRoot to `frontend\dist`; add:
-  ```apache
-  <VirtualHost *:80>
-      ServerName gp-smms.local
-      DocumentRoot "C:/xampp/htdocs/gp-smms/frontend/dist"
-      <Directory "C:/xampp/htdocs/gp-smms/frontend/dist">
-          AllowOverride All
-          Require all granted
-          FallbackResource /index.html
-      </Directory>
-      ProxyPass /api http://127.0.0.1:8000/api
-      ProxyPassReverse /api http://127.0.0.1:8000/api
-      ProxyPass /uploads http://127.0.0.1:8000/uploads
-      ProxyPass /demo http://127.0.0.1:8000/demo
-      ProxyPass /images http://127.0.0.1:8000/images
-      Alias /uploads "C:/xampp/htdocs/gp-smms/backend/public/uploads"
-      <Directory "C:/xampp/htdocs/gp-smms/backend/public/uploads">
-          Require all granted
-      </Directory>
-  </VirtualHost>
-  ```
-  Run Laravel on port 8000 as a service (NSSM or Task Scheduler) or configure an Apache alias with `php-cgi`. For real production prefer Linux + Nginx as above.
+
+This setup uses XAMPP Apache and MySQL. The React site is served from `frontend\dist`, and Apache sends `/api`, `/demo` and `/images` to Laravel on `127.0.0.1:8000`. Laravel runs with `php artisan serve`.
+
+The steps below assume the project is in `C:\xampp\htdocs\smms`. Change the path if you copied it to another folder.
+
+#### 1. Check the tools
+
+XAMPP gives you PHP and MySQL. Install Composer separately from https://getcomposer.org/download/ (Composer-Setup.exe) if you do not have it.
+
+Open a new Command Prompt (cmd) window and put XAMPP's PHP first in the path:
+```bat
+set PATH=C:\xampp\php;%PATH%
+php -v
+composer -V
+```
+`php -v` must show PHP 8.2 or newer.
+
+Open `C:\xampp\php\php.ini` and make sure these lines have no `;` at the start:
+```ini
+extension=mbstring
+extension=pdo_mysql
+extension=openssl
+extension=curl
+extension=fileinfo
+extension=zip
+extension=gd
+extension=intl
+extension=bcmath
+```
+
+#### 2. Start XAMPP
+
+Open the XAMPP Control Panel and click **Start** for **Apache** and **MySQL**. If either service stops at once, check its log with the **Logs** button in the panel.
+
+#### 3. Create the database
+
+Open http://localhost/phpmyadmin → **SQL** tab and run:
+```sql
+CREATE DATABASE gp_smms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'gp_smms'@'localhost' IDENTIFIED BY 'GpSmms@Xampp2026';
+GRANT ALL PRIVILEGES ON gp_smms.* TO 'gp_smms'@'localhost';
+FLUSH PRIVILEGES;
+```
+To use XAMPP's `root` user instead, set user `root` and an empty password in `.env`. Do not use an empty password anywhere except your local PC.
+
+#### 4. Set up the backend
+
+```bat
+cd /d C:\xampp\htdocs\smms\backend
+copy .env.example .env
+notepad .env
+```
+In `.env`, set these values:
+```ini
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://gp-smms.local
+FRONTEND_URL=http://gp-smms.local
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=gp_smms
+DB_USERNAME=gp_smms
+DB_PASSWORD=GpSmms@Xampp2026
+```
+If `DB_HOST=localhost` fails with a driver or socket error, change it to `127.0.0.1`. Save and close Notepad, then run:
+```bat
+composer install
+php artisan key:generate
+php artisan migrate:fresh --seed --force
+php artisan storage:link
+```
+`storage:link` can fail on Windows when Developer Mode is off. You can ignore that error; uploads are stored in `backend\public\uploads`.
+
+Start Laravel in the same window and leave it open:
+```bat
+php artisan serve --host=127.0.0.1 --port=8000
+```
+Test http://127.0.0.1:8000/api/public/home in the browser. It must show JSON text. If this window closes, the API stops.
+
+#### 5. Frontend
+
+The project ZIP and the Git repo include the built site in `frontend\dist`, so no Node.js step is needed for this setup.
+
+If `frontend\dist` is missing (for example after a fresh clone without the build), install Node.js 20 or newer, then run:
+```bat
+cd /d C:\xampp\htdocs\smms\frontend
+npm ci
+npm run build
+```
+This creates `frontend\dist`.
+
+#### 6. Apache virtual host
+
+In `C:\xampp\apache\conf\httpd.conf`, remove the `#` at the start of these lines if they have one:
+```apache
+LoadModule rewrite_module modules/mod_rewrite.so
+LoadModule proxy_module modules/mod_proxy.so
+LoadModule proxy_http_module modules/mod_proxy_http.so
+LoadModule headers_module modules/mod_headers.so
+```
+Open `C:\xampp\apache\conf\extra\httpd-vhosts.conf` and add this block at the end:
+```apache
+<VirtualHost *:80>
+    ServerName gp-smms.local
+    DocumentRoot "C:/xampp/htdocs/smms/frontend/dist"
+    <Directory "C:/xampp/htdocs/smms/frontend/dist">
+        AllowOverride All
+        Require all granted
+        FallbackResource /index.html
+    </Directory>
+    ProxyPass /api http://127.0.0.1:8000/api
+    ProxyPassReverse /api http://127.0.0.1:8000/api
+    ProxyPass /demo http://127.0.0.1:8000/demo
+    ProxyPassReverse /demo http://127.0.0.1:8000/demo
+    ProxyPass /images http://127.0.0.1:8000/images
+    ProxyPassReverse /images http://127.0.0.1:8000/images
+    Alias /uploads "C:/xampp/htdocs/smms/backend/public/uploads"
+    <Directory "C:/xampp/htdocs/smms/backend/public/uploads">
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+Open `C:\Windows\System32\drivers\etc\hosts` in Notepad **as Administrator** and add:
+```
+127.0.0.1 gp-smms.local
+```
+Check the Apache config in cmd:
+```bat
+C:\xampp\apache\bin\httpd.exe -t
+```
+It must say `Syntax OK`. Then click **Stop** and **Start** for Apache in the XAMPP Control Panel to load the new settings.
+
+For a server that stays on without a logged-in cmd window, run Laravel on port 8000 as a service (NSSM or Task Scheduler). For real production prefer Linux + Nginx as above.
+
+#### 7. Open the site
+
+Go to http://gp-smms.local. Log in with `superadmin@wb.gov.in` and password `Wb@123456`.
+
+#### 8. Error checklist
+
+- **Apache will not start:** run `C:\xampp\apache\bin\httpd.exe -t` to see the config error line. A common cause is port 80 in use (Skype, IIS, another web server); check with `netstat -ano | findstr :80`.
+- **"Not Found" or 404 on the home page:** Apache did not load the virtual host. Check `C:\xampp\apache\logs\error.log`, confirm `httpd-vhosts.conf` is included in `httpd.conf`, and confirm the line in `hosts` is saved.
+- **404 when you reload an inner page:** `AllowOverride All` or `FallbackResource` is missing in the virtual host. Reload Apache.
+- **403 Forbidden:** the `DocumentRoot` path is wrong, or `frontend\dist\index.html` is missing. Build the frontend (step 5).
+- **502 or 503 Proxy Error:** Laravel is not running on port 8000 (keep the `php artisan serve` window open), or `mod_proxy_http` is not enabled. Test http://127.0.0.1:8000/api/public/home directly.
+- **White page or a Vite error:** you opened a folder that has only the source, not `frontend\dist`. Check http://gp-smms.local/index.html.
+- **`SQLSTATE[HY000] [1045] Access denied`:** wrong database user or password in `.env`. After any `.env` edit run `php artisan config:clear` and restart `php artisan serve`.
+- **`could not find driver`:** `extension=pdo_mysql` is still commented in `C:\xampp\php\php.ini`. Remove the `;` and restart Apache and `php artisan serve`.
+- **`Class "..." not found` or missing `vendor` folder:** run `composer install` in `backend`. If Composer reports a PHP version error, check that `php -v` uses XAMPP's PHP 8.2 or newer (`set PATH=C:\xampp\php;%PATH%`).
+- **500 error with no details:** open `C:\xampp\htdocs\smms\backend\storage\logs\laravel.log` and read the last lines. With `APP_DEBUG=true`, the browser also shows the error.
+- **Login fails or "Network Error":** open the browser DevTools → Network tab, reload and look at the failing `/api/...` request. Check `APP_URL` in `.env` and that the API test in step 4 works.
+- **Uploaded PDFs open as 404:** check the `Alias /uploads` line and that `backend\public\uploads` has files after seeding.
+- **Pages keep showing the old version:** press Ctrl+F5. After a rebuild, restart Apache.
+
+When testing is done, set `APP_DEBUG=false` and `APP_ENV=production` in `.env` before other people use the PC as a server.
+
 - Windows Firewall: allow TCP 80/443; keep MySQL bound to `127.0.0.1` only.
 - For mobile apps on the LAN, set the PC's static LAN IP in `API_BASE_URL` (e.g., `http://192.168.1.50:8000/api`) and allow port 8000 in the firewall for testing. Full real-device steps, API base URLs and login details are in `docs/MOBILE_TESTING.md`.
 
