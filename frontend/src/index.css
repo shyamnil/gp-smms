@@ -4,7 +4,7 @@
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-  body { @apply bg-slate-50 text-slate-800 font-sans; }
+  body { @apply bg-orange-50 text-slate-800 font-sans; }
   h1, h2, h3, .font-display { font-family: Georgia, Cambria, 'Times New Roman', serif; }
   ::selection { @apply bg-gov-200 text-gov-950; }
 }
