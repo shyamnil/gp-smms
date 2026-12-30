@@ -12,7 +12,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="fixed z-[100] right-4 top-4 space-y-2 w-[min(92vw,380px)] no-print">
         {items.map((t) => (
-          <div key={t.id} className={`flex gap-2.5 items-start rounded-xl border px-4 py-3 text-sm shadow-lift bg-orange-50 ${t.kind === 'success' ? 'border-orange-300 text-orange-900' : t.kind === 'error' ? 'border-red-200 text-red-900' : 'border-sky-200 text-sky-900'}`}>
+          <div key={t.id} className={`flex gap-2.5 items-start rounded-xl border px-4 py-3 text-sm shadow-lift bg-orange-100 ${t.kind === 'success' ? 'border-orange-300 text-orange-900' : t.kind === 'error' ? 'border-red-200 text-red-900' : 'border-sky-200 text-sky-900'}`}>
             {t.kind === 'success' ? <CheckCircle2 className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" /> : t.kind === 'error' ? <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" /> : <Info className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />}
             <span className="leading-snug">{t.text}</span>
             <button className="ml-auto text-slate-400 hover:text-slate-700" onClick={() => setItems((p) => p.filter((x) => x.id !== t.id))}><X className="w-4 h-4" /></button>
@@ -32,7 +32,7 @@ export function Button({ variant = 'primary', size = 'md', loading, className = 
     primary: 'bg-gov-800 text-white hover:bg-gov-700 focus:ring-gov-600 shadow-sm',
     secondary: 'bg-gov-50 text-gov-900 border border-gov-200 hover:bg-gov-100 focus:ring-gov-500',
     outline: 'border border-orange-300 bg-orange-50 text-slate-700 hover:bg-orange-100 focus:ring-orange-300',
-    ghost: 'text-slate-600 hover:bg-slate-100 focus:ring-slate-300',
+    ghost: 'text-slate-600 hover:bg-orange-100 focus:ring-slate-300',
     danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
     saffron: 'bg-saffron-700 text-white hover:bg-saffron-800 focus:ring-saffron-600',
   };
@@ -63,7 +63,7 @@ export function Alert({ kind = 'info', children, className = '' }: { kind?: 'inf
 
 /* ---------------- Status badge ---------------- */
 const statusStyles: Record<string, string> = {
-  'Draft': 'bg-slate-100 text-slate-700 border-slate-200', 'Plan Pending': 'bg-amber-50 text-amber-800 border-amber-200', 'Plan Approved': 'bg-blue-50 text-blue-800 border-blue-200',
+  'Draft': 'bg-orange-100 text-slate-700 border-orange-200', 'Plan Pending': 'bg-amber-50 text-amber-800 border-amber-200', 'Plan Approved': 'bg-blue-50 text-blue-800 border-blue-200',
   'Technical Approved': 'bg-cyan-50 text-cyan-800 border-cyan-200', 'Administrative Approval Pending': 'bg-amber-50 text-amber-800 border-amber-200', 'Work Ongoing': 'bg-indigo-50 text-indigo-800 border-indigo-200',
   'Work Completed': 'bg-amber-50 text-amber-800 border-amber-200', 'Inspection Pending': 'bg-orange-50 text-orange-800 border-orange-200', 'Inspection Completed': 'bg-orange-100 text-orange-800 border-orange-300',
   'Final Bill Submitted': 'bg-violet-50 text-violet-800 border-violet-200', 'Payment Processed': 'bg-orange-100 text-orange-900 border-orange-300', 'Abandoned': 'bg-red-50 text-red-700 border-red-200',
@@ -75,7 +75,7 @@ const statusStyles: Record<string, string> = {
 };
 export function StatusBadge({ status, className = '' }: { status?: string | null; className?: string }) {
   if (!status) return <span className="text-slate-400">—</span>;
-  return <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${statusStyles[status] || 'bg-slate-100 text-slate-700 border-slate-200'} ${className}`}>{status}</span>;
+  return <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${statusStyles[status] || 'bg-orange-100 text-slate-700 border-orange-200'} ${className}`}>{status}</span>;
 }
 
 /* ---------------- Form fields ---------------- */
@@ -99,13 +99,13 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-4 no-print" role="dialog" aria-modal="true">
       <div className="absolute inset-0 bg-slate-950/55 backdrop-blur-[2px]" onClick={onClose} />
-      <div className={`relative w-full ${widths[size]} bg-orange-50 rounded-2xl border border-orange-200 shadow-2xl max-h-[94vh] flex flex-col overflow-hidden`}>
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-orange-200 bg-orange-100/80">
+      <div className={`relative w-full ${widths[size]} bg-orange-100 rounded-2xl border border-orange-200 shadow-2xl max-h-[94vh] flex flex-col overflow-hidden`}>
+        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-orange-200 bg-orange-200/80">
           <div><h3 className="font-bold text-slate-900 text-base sm:text-lg leading-snug">{title}</h3>{subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}</div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-800 p-1 rounded-lg hover:bg-slate-100" aria-label="Close"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-800 p-1 rounded-lg hover:bg-orange-100" aria-label="Close"><X className="w-5 h-5" /></button>
         </div>
         <div className="px-5 py-4 overflow-y-auto scrollbar-thin flex-1">{children}</div>
-        {footer && <div className="px-5 py-3.5 border-t border-orange-200 bg-orange-100/80 flex flex-wrap items-center justify-end gap-2">{footer}</div>}
+        {footer && <div className="px-5 py-3.5 border-t border-orange-200 bg-orange-200/80 flex flex-wrap items-center justify-end gap-2">{footer}</div>}
       </div>
     </div>
   );
@@ -113,9 +113,9 @@ export function Modal({ open, onClose, title, subtitle, children, footer, size =
 
 /* ---------------- Tabs ---------------- */
 export function Tabs({ tabs, active, onChange, className = '' }: { tabs: { key: string; label: string; count?: number }[]; active: string; onChange: (k: string) => void; className?: string }) {
-  return <div className={`flex gap-1 overflow-x-auto border-b border-slate-200 scrollbar-thin ${className}`}>{tabs.map((t) => (
-    <button key={t.key} onClick={() => onChange(t.key)} className={`px-3.5 py-2.5 text-sm font-semibold border-b-2 whitespace-nowrap transition -mb-px ${active === t.key ? 'border-gov-700 text-gov-800' : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300'}`}>
-      {t.label}{t.count !== undefined && <span className={`ml-1.5 text-[11px] px-1.5 py-0.5 rounded-full ${active === t.key ? 'bg-gov-100 text-gov-800' : 'bg-slate-100 text-slate-600'}`}>{t.count}</span>}
+  return <div className={`flex gap-1 overflow-x-auto border-b border-orange-200 scrollbar-thin ${className}`}>{tabs.map((t) => (
+    <button key={t.key} onClick={() => onChange(t.key)} className={`px-3.5 py-2.5 text-sm font-semibold border-b-2 whitespace-nowrap transition -mb-px ${active === t.key ? 'border-gov-700 text-gov-800' : 'border-transparent text-slate-500 hover:text-slate-800 hover:border-orange-300'}`}>
+      {t.label}{t.count !== undefined && <span className={`ml-1.5 text-[11px] px-1.5 py-0.5 rounded-full ${active === t.key ? 'bg-gov-100 text-gov-800' : 'bg-orange-100 text-slate-600'}`}>{t.count}</span>}
     </button>
   ))}</div>;
 }

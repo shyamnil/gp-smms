@@ -15,7 +15,7 @@ export function PublicHeader() {
           <span className="hidden md:inline text-white/90">Citizen Transparency Portal · No login required</span>
         </div>
       </div>
-      <header className="sticky top-0 z-40 bg-orange-50/95 backdrop-blur border-b border-orange-200 shadow-sm">
+      <header className="sticky top-0 z-40 bg-orange-100/95 backdrop-blur border-b border-orange-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 h-[72px] flex items-center gap-3">
           <Link to="/" className="flex items-center gap-3 min-w-0">
             <img src="/images/wb-emblem.png" alt="Government of West Bengal emblem" className="h-12 w-auto object-contain" />
@@ -31,10 +31,10 @@ export function PublicHeader() {
             <a href="https://wb.gov.in/" target="_blank" rel="noreferrer" className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-gov-900 hover:bg-orange-100/60 inline-flex items-center gap-1">WB Portal <ExternalLink className="w-3 h-3" /></a>
             <Link to="/login" className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gov-800 text-white text-sm font-semibold hover:bg-gov-700 shadow-sm"><LogIn className="w-4 h-4" />Officer Login</Link>
           </nav>
-          <button className="md:hidden ml-auto p-2 rounded-lg text-slate-700 hover:bg-slate-100" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">{open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}</button>
+          <button className="md:hidden ml-auto p-2 rounded-lg text-slate-700 hover:bg-orange-100" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">{open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}</button>
         </div>
         {open && (
-          <div className="md:hidden border-t border-orange-200 bg-orange-50 px-4 py-3 space-y-1 shadow-lg">
+          <div className="md:hidden border-t border-orange-200 bg-orange-100 px-4 py-3 space-y-1 shadow-lg">
             <NavLink to="/" end className={linkCls + ' block'}>Home</NavLink>
             <NavLink to="/portal" className={linkCls + ' block'}>Citizen Portal</NavLink>
             <a href="https://wb.gov.in/" target="_blank" rel="noreferrer" className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-600">Government of West Bengal ↗</a>

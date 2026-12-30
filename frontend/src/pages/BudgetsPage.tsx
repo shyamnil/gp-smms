@@ -95,7 +95,7 @@ export default function BudgetsPage() {
       </Card>
       {error && <Alert kind="error" className="mb-4">{error}</Alert>}
       <Card className="overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-bold text-slate-800">Budget entries <span className="text-slate-400 font-normal">({rows.length})</span></div><div className="text-sm"><span className="text-slate-500">Total sanctioned: </span><span className="font-bold text-gov-900">{money(total)}</span></div></div>
+        <div className="px-4 py-3 border-b border-orange-100 flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-bold text-slate-800">Budget entries <span className="text-slate-400 font-normal">({rows.length})</span></div><div className="text-sm"><span className="text-slate-500">Total sanctioned: </span><span className="font-bold text-gov-900">{money(total)}</span></div></div>
         {loading ? <Spinner /> : rows.length === 0 ? <EmptyState title="No budget entries found" text="Add a budget sanction entry for this GP and financial year, or change the filters." /> : (
           <div className="table-wrap !border-0 !rounded-none"><table className="table-base">
             <thead><tr><th>Fund</th><th>Financial year</th><th>Sanction number & date</th><th className="text-right">Amount</th><th>Document</th><th>Remarks</th>{canEdit && <th className="text-right">Actions</th>}</tr></thead>
@@ -107,7 +107,7 @@ export default function BudgetsPage() {
                 <td className="text-right font-semibold whitespace-nowrap">{money(b.amount)}</td>
                 <td>{b.sanction_document_id ? <button onClick={() => docDownload(b.sanction_document_id)} className="inline-flex items-center gap-1 text-[12px] font-semibold text-gov-800 hover:underline"><Paperclip className="w-3.5 h-3.5" /> View sanction</button> : <span className="text-slate-400 text-xs">None</span>}</td>
                 <td className="text-[12px] text-slate-600 max-w-[220px]">{b.remarks || '—'}</td>
-                {canEdit && <td><div className="flex justify-end gap-1"><button onClick={() => openEdit(b)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-gov-800" title="Edit budget"><Pencil className="w-4 h-4" /></button><button onClick={() => remove(b)} className="p-1.5 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700" title="Delete budget"><Trash2 className="w-4 h-4" /></button></div></td>}
+                {canEdit && <td><div className="flex justify-end gap-1"><button onClick={() => openEdit(b)} className="p-1.5 rounded-lg text-slate-500 hover:bg-orange-100 hover:text-gov-800" title="Edit budget"><Pencil className="w-4 h-4" /></button><button onClick={() => remove(b)} className="p-1.5 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700" title="Delete budget"><Trash2 className="w-4 h-4" /></button></div></td>}
               </tr>
             ))}</tbody>
             <tfoot><tr><td colSpan={3} className="text-right font-bold text-slate-700">Total</td><td className="text-right font-bold text-gov-900 whitespace-nowrap">{money(total)}</td><td colSpan={canEdit ? 3 : 2} /></tr></tfoot>

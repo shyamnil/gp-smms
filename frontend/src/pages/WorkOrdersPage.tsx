@@ -47,7 +47,7 @@ export default function WorkOrdersPage() {
       </div></Card>
       {error && <Alert kind="error" className="mb-4">{error}</Alert>}
       <Card className="overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-bold text-slate-800">Issued Work Orders <span className="text-slate-400 font-normal">({rows.length})</span></div><div className="text-sm"><span className="text-slate-500">Total value: </span><span className="font-bold text-gov-900">{money(total)}</span></div></div>
+        <div className="px-4 py-3 border-b border-orange-100 flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-bold text-slate-800">Issued Work Orders <span className="text-slate-400 font-normal">({rows.length})</span></div><div className="text-sm"><span className="text-slate-500">Total value: </span><span className="font-bold text-gov-900">{money(total)}</span></div></div>
         {loading ? <Spinner /> : rows.length === 0 ? <EmptyState title="No issued Work Orders found" text="Only submitted Work Orders appear here. Change the filters, or issue a Work Order from the Work Order page." /> : (
           <div className="table-wrap !border-0 !rounded-none"><table className="table-base">
             <thead><tr><th className="w-8"><input type="checkbox" aria-label="Select all work orders" checked={allSelected} onChange={(e) => setSelected(e.target.checked ? rows.map((r) => r.id) : [])} className="w-4 h-4 accent-gov-700" /></th><th>Work Order</th><th>Activity</th><th>GP / Block</th><th>Fund</th><th className="text-right">Amount</th><th>Activity status</th><th className="text-right">Downloads</th></tr></thead>

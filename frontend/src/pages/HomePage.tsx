@@ -12,7 +12,7 @@ export default function HomePage() {
   useEffect(() => { document.title = 'GP-SMMS · Government of West Bengal'; }, []);
 
   if (error) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><div className="text-red-700 font-semibold">Could not load the home page: {error}</div></div>;
-  if (!data) return <div className="max-w-7xl mx-auto px-4 py-12 animate-pulse"><div className="h-[420px] rounded-3xl bg-gov-100" /><div className="grid grid-cols-2 md:grid-cols-6 gap-3 mt-6">{[...Array(6)].map((_, i) => <div key={i} className="h-24 rounded-xl bg-slate-100" />)}</div></div>;
+  if (!data) return <div className="max-w-7xl mx-auto px-4 py-12 animate-pulse"><div className="h-[420px] rounded-3xl bg-gov-100" /><div className="grid grid-cols-2 md:grid-cols-6 gap-3 mt-6">{[...Array(6)].map((_, i) => <div key={i} className="h-24 rounded-xl bg-orange-100" />)}</div></div>;
 
   const { leaders, stats, schemes, recent_works, notices } = data;
   const cm = leaders.chief_minister; const pm = leaders.panchayat_minister;
@@ -59,9 +59,9 @@ export default function HomePage() {
       </section>
 
       {/* Stats band */}
-      <section className="bg-orange-50 border-b border-orange-200 relative z-10">
+      <section className="bg-orange-100 border-b border-orange-200 relative z-10">
         <div className="max-w-7xl mx-auto px-4 -mt-7 sm:-mt-9 relative z-10">
-          <div className="card shadow-lift grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 divide-x divide-y xl:divide-y-0 divide-slate-100 overflow-hidden">
+          <div className="card shadow-lift grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 divide-x divide-y xl:divide-y-0 divide-orange-100 overflow-hidden">
             <Stat icon={<Landmark className="w-5 h-5" />} label="Gram Panchayats" value={stats.gram_panchayats} sub={`${stats.blocks} blocks · ${stats.districts} districts`} />
             <Stat icon={<ClipboardList className="w-5 h-5" />} label="Approved Activities" value={stats.approved_activities} sub="In the current plan" />
             <Stat icon={<CheckCircle2 className="w-5 h-5" />} label="Completed Works" value={stats.completed_activities} sub="Physically completed" />
@@ -89,11 +89,11 @@ export default function HomePage() {
               <div key={s.name} className="card p-5 hover:shadow-lift hover:-translate-y-0.5 transition group">
                 <div className="flex items-start justify-between">
                   <div className="w-11 h-11 rounded-xl bg-gov-50 text-gov-800 flex items-center justify-center group-hover:bg-gov-800 group-hover:text-white transition"><Icon className="w-5 h-5" /></div>
-                  <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 rounded-full px-2.5 py-1">{s.activities} works</span>
+                  <span className="text-[11px] font-semibold text-slate-500 bg-orange-100 rounded-full px-2.5 py-1">{s.activities} works</span>
                 </div>
                 <div className="font-bold text-slate-900 mt-4 text-[15px] leading-snug">{s.name}</div>
                 <div className="text-sm text-slate-500 mt-1">{shortMoney(s.value)} approved</div>
-                <div className="h-1.5 bg-slate-100 rounded-full mt-4 overflow-hidden"><div className="h-full bg-gradient-to-r from-gov-600 to-amber-400 rounded-full" style={{ width: `${Math.min(100, Math.max(18, (Number(s.value) / Number(stats.approved_value || 1)) * 100 * 3))}%` }} /></div>
+                <div className="h-1.5 bg-orange-100 rounded-full mt-4 overflow-hidden"><div className="h-full bg-gradient-to-r from-gov-600 to-amber-400 rounded-full" style={{ width: `${Math.min(100, Math.max(18, (Number(s.value) / Number(stats.approved_value || 1)) * 100 * 3))}%` }} /></div>
               </div>
             );
           })}
@@ -101,7 +101,7 @@ export default function HomePage() {
       </section>
 
       {/* Recent works + notices */}
-      <section className="bg-orange-50 border-y border-orange-200">
+      <section className="bg-orange-100 border-y border-orange-200">
         <div className="max-w-7xl mx-auto px-4 py-14 grid lg:grid-cols-[1.6fr_0.9fr] gap-8">
           <div>
             <div className="flex items-end justify-between gap-3 mb-4">
@@ -128,7 +128,7 @@ export default function HomePage() {
           <div className="space-y-4">
             <div className="card overflow-hidden">
               <div className="bg-gov-800 text-white px-4 py-3 flex items-center gap-2"><FileText className="w-4 h-4 text-amber-300" /><span className="font-semibold text-sm">Public notices & reports</span></div>
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-orange-100">
                 {notices.length === 0 && <div className="p-4 text-sm text-slate-500">No public reports published yet.</div>}
                 {notices.map((n: any) => (
                   <div key={n.verification_id} className="p-3.5 flex gap-3 items-start">
@@ -137,7 +137,7 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-              <div className="px-4 py-3 bg-orange-100/60 border-t border-slate-100"><Link to="/portal" className="text-sm font-semibold text-gov-800 hover:text-gov-600 inline-flex items-center gap-1">Search public reports <ArrowRight className="w-4 h-4" /></Link></div>
+              <div className="px-4 py-3 bg-orange-100/60 border-t border-orange-100"><Link to="/portal" className="text-sm font-semibold text-gov-800 hover:text-gov-600 inline-flex items-center gap-1">Search public reports <ArrowRight className="w-4 h-4" /></Link></div>
             </div>
             <div className="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 p-5">
               <div className="flex items-center gap-2 text-saffron-800 font-bold"><Search className="w-4 h-4" /> Know what happens near you</div>
@@ -191,7 +191,7 @@ export default function HomePage() {
       </section>
 
       {/* Leadership details */}
-      <section className="bg-orange-50 border-t border-orange-200">
+      <section className="bg-orange-100 border-t border-orange-200">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 items-center">
             <div>
@@ -202,12 +202,12 @@ export default function HomePage() {
             </div>
             <div className="grid sm:grid-cols-2 gap-4">
               {[cm, pm].map((p: any) => (
-                <div key={p.name} className="rounded-2xl border border-slate-200 overflow-hidden bg-orange-100/60">
+                <div key={p.name} className="rounded-2xl border border-orange-200 overflow-hidden bg-orange-100/60">
                   <div className="flex gap-4 p-4">
                     <img src={p.photo} alt={p.name} className="w-24 h-28 sm:w-28 sm:h-32 object-cover object-top rounded-xl ring-2 ring-white shadow-md shrink-0" />
                     <div className="min-w-0"><div className="text-[11px] font-semibold uppercase tracking-wide text-saffron-700">Government of West Bengal</div><div className="font-display font-bold text-slate-900 text-lg leading-tight mt-1">{p.name}</div><div className="text-[12px] text-slate-600 mt-1 leading-snug">{p.title}</div><div className="text-[11px] text-slate-500 mt-2">In office since {p.in_office_since}</div><a href={p.profile_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-semibold text-gov-800 mt-2 hover:underline">Official profile <ExternalLink className="w-3 h-3" /></a></div>
                   </div>
-                  <div className="px-4 py-2 border-t border-orange-200 bg-orange-50 text-[10px] text-slate-400">Photo: {p.photo_credit}</div>
+                  <div className="px-4 py-2 border-t border-orange-200 bg-orange-100 text-[10px] text-slate-400">Photo: {p.photo_credit}</div>
                 </div>
               ))}
             </div>

@@ -37,7 +37,7 @@ function InspectorDashboard() {
           </div>
           <Alert kind="info" className="mt-4">Inspection work is done in the <strong>GP-SMMS Inspection</strong> Android app. Use this page to see your assigned requests. The app lets you accept a request, start the inspection with GPS, and submit the report offline or online.</Alert>
           <Card className="mt-4 overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between"><h2 className="font-bold text-slate-900">My assigned inspections</h2><Link to="/admin/inspections" className="text-xs font-semibold text-gov-800 hover:underline">Open inspection module →</Link></div>
+            <div className="px-4 py-3 border-b border-orange-100 flex items-center justify-between"><h2 className="font-bold text-slate-900">My assigned inspections</h2><Link to="/admin/inspections" className="text-xs font-semibold text-gov-800 hover:underline">Open inspection module →</Link></div>
             {list.length === 0 ? <EmptyState title="No inspection requests assigned" text="When an administrator assigns an inspection to you, it will appear here and in the mobile app." /> : (
               <div className="table-wrap !border-0 !rounded-none"><table className="table-base"><thead><tr><th>Request No.</th><th>Activity</th><th>GP / Block</th><th>Type</th><th>Due date</th><th>Status</th><th></th></tr></thead><tbody>{list.map((r: any) => (
                 <tr key={r.id}><td className="font-mono text-[11px] text-gov-800 whitespace-nowrap">{r.request_number}</td><td><div className="font-semibold text-[13px] text-slate-900">{r.activity_name}</div><div className="text-[11px] text-slate-500 font-mono">{r.activity_code} · {shortMoney(r.estimated_amount)}</div></td><td className="text-[12px]">{r.gp_name}<div className="text-[11px] text-slate-500">{r.block_name} Block</div></td><td className="text-[12px] max-w-[170px]">{r.inspection_type}</td><td className="text-[12px] whitespace-nowrap">{fmtDate(r.due_date)}</td><td><StatusBadge status={r.status} /></td><td><Link to={`/admin/inspections?id=${r.id}`} className="text-xs font-semibold text-gov-800 hover:underline">View</Link></td></tr>
@@ -80,7 +80,7 @@ function AdminDashboard() {
     { label: 'Technical approval pending', value: k.technical_approval_pending, icon: Wrench, tone: 'bg-cyan-50 text-cyan-700', sub: 'Plan Approved activities' },
     { label: 'Administrative approval pending', value: k.administrative_approval_pending, icon: FileSignature, tone: 'bg-violet-50 text-violet-700', sub: 'Technical Approved / WO pending' },
     { label: 'Payment pending', value: k.payment_pending, icon: CircleDollarSign, tone: 'bg-rose-50 text-rose-700', sub: 'Final bills awaiting payment' },
-    { label: 'Plan approval pending', value: k.plan_pending, icon: Hourglass, tone: 'bg-slate-100 text-slate-700', sub: 'Plan Pending activities' },
+    { label: 'Plan approval pending', value: k.plan_pending, icon: Hourglass, tone: 'bg-orange-100 text-slate-700', sub: 'Plan Pending activities' },
   ];
 
   return (
@@ -171,7 +171,7 @@ function AdminDashboard() {
 
           <div className="grid xl:grid-cols-[1.5fr_1fr] gap-4 mt-4">
             <Card className="overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between"><h2 className="font-bold text-slate-900 text-sm">Recently updated activities</h2><Link to="/admin/activities" className="text-xs font-semibold text-gov-800 hover:underline inline-flex items-center gap-1">View all <ArrowRight className="w-3.5 h-3.5" /></Link></div>
+              <div className="px-4 py-3 border-b border-orange-100 flex items-center justify-between"><h2 className="font-bold text-slate-900 text-sm">Recently updated activities</h2><Link to="/admin/activities" className="text-xs font-semibold text-gov-800 hover:underline inline-flex items-center gap-1">View all <ArrowRight className="w-3.5 h-3.5" /></Link></div>
               <div className="table-wrap !border-0 !rounded-none"><table className="table-base"><thead><tr><th>Activity</th><th>Gram Panchayat</th><th className="text-right">Estimate</th><th>Status</th><th>Updated</th></tr></thead><tbody>
                 {(data?.recent_activities || []).map((a: any) => <tr key={a.id}><td><div className="font-semibold text-[13px] text-slate-900 leading-snug">{a.name}</div><div className="text-[11px] text-slate-500 font-mono mt-0.5">{a.activity_code}</div></td><td className="text-[12px]">{a.gp_name}<div className="text-[11px] text-slate-500">{a.fy_name}</div></td><td className="text-right text-[13px] font-semibold whitespace-nowrap">{shortMoney(a.estimated_amount)}</td><td><StatusBadge status={a.status} /></td><td className="text-[11px] text-slate-500 whitespace-nowrap">{fmtDate(a.updated_at)}</td></tr>)}
               </tbody></table></div>
@@ -183,12 +183,12 @@ function AdminDashboard() {
                   <div key={s.name} className={`rounded-xl p-3 border ${i === 0 ? 'bg-amber-50 border-amber-200' : i === 1 ? 'bg-sky-50 border-sky-200' : 'bg-orange-100 border-orange-300'}`}><div className="text-[11px] font-semibold text-slate-600">{s.name}</div><div className="text-2xl font-bold text-slate-900 mt-1">{s.value}</div><div className="text-[10.5px] text-slate-500">of {charts.geotagging?.total || 0} works</div></div>
                 ))}</div>
                 <div className="mt-3 flex items-center justify-between text-xs"><span className="text-slate-600">Fully completed (all stages)</span><span className="font-bold text-gov-900">{charts.geotagging?.fully_completed || 0}</span></div>
-                <div className="mt-1.5 h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-gov-700 rounded-full" style={{ width: `${charts.geotagging?.total ? Math.round(((charts.geotagging?.fully_completed || 0) / charts.geotagging.total) * 100) : 0}%` }} /></div>
+                <div className="mt-1.5 h-2 bg-orange-100 rounded-full overflow-hidden"><div className="h-full bg-gov-700 rounded-full" style={{ width: `${charts.geotagging?.total ? Math.round(((charts.geotagging?.fully_completed || 0) / charts.geotagging.total) * 100) : 0}%` }} /></div>
               </Card>
               <Card className="p-4">
                 <h2 className="font-bold text-slate-900 text-sm mb-3">Quick actions</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  {[['Add activity', '/admin/activities'], ['Approve plans', '/admin/approved-plans'], ['Technical approval', '/admin/technical'], ['Work orders', '/admin/administrative'], ['Inspections', '/admin/inspections'], ['Final bill & payment', '/admin/finance']].map(([label, to]) => <Link key={to + label} to={to} className="rounded-lg border border-slate-200 px-3 py-2 text-[12px] font-semibold text-slate-700 hover:border-gov-300 hover:bg-gov-50 hover:text-gov-900 transition">{label}</Link>)}
+                  {[['Add activity', '/admin/activities'], ['Approve plans', '/admin/approved-plans'], ['Technical approval', '/admin/technical'], ['Work orders', '/admin/administrative'], ['Inspections', '/admin/inspections'], ['Final bill & payment', '/admin/finance']].map(([label, to]) => <Link key={to + label} to={to} className="rounded-lg border border-orange-200 px-3 py-2 text-[12px] font-semibold text-slate-700 hover:border-gov-300 hover:bg-gov-50 hover:text-gov-900 transition">{label}</Link>)}
                 </div>
               </Card>
             </div>

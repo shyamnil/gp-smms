@@ -62,14 +62,14 @@ export default function LoginPage() {
               <Field label="Password" required><div className="relative"><Lock className="w-4 h-4 absolute left-3 top-3 text-slate-400" /><Input type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" placeholder="Enter your password" className="pl-9 pr-10" /><button type="button" onClick={() => setShow((v) => !v)} className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700" aria-label="Show password">{show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}</button></div></Field>
               <Button type="submit" loading={busy} className="w-full !py-2.5">Sign in securely <ArrowRight className="w-4 h-4" /></Button>
             </form>
-            <div className="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 leading-relaxed"><strong className="text-slate-700">Forgot password?</strong> Contact your Block, Sub-Division or District administrator. An administrator can reset your password and give you a one-time temporary password.</div>
+            <div className="mt-5 pt-4 border-t border-orange-100 text-xs text-slate-500 leading-relaxed"><strong className="text-slate-700">Forgot password?</strong> Contact your Block, Sub-Division or District administrator. An administrator can reset your password and give you a one-time temporary password.</div>
           </div>
 
           <div className="mt-5">
             <div className="flex items-center justify-between mb-2"><div className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Demo accounts (sample test data)</div><span className="text-[11px] text-slate-400">Password: Wb@123456</span></div>
             <div className="grid sm:grid-cols-2 gap-2">
               {DEMO.map((d) => (
-                <button key={d.email} type="button" onClick={() => useAccount(d.email)} className={`text-left rounded-xl border p-3 transition group ${loginId === d.email ? 'border-orange-400 bg-orange-100 ring-1 ring-orange-400/30' : 'border-orange-200 bg-orange-50 hover:border-orange-300 hover:bg-orange-100'}`}>
+                <button key={d.email} type="button" onClick={() => useAccount(d.email)} className={`text-left rounded-xl border p-3 transition group ${loginId === d.email ? 'border-orange-400 bg-orange-200 ring-1 ring-orange-400/30' : 'border-orange-200 bg-orange-100 hover:border-orange-300 hover:bg-orange-200/70'}`}>
                   <div className="text-[12.5px] font-bold text-slate-800 group-hover:text-gov-900">{d.role}</div>
                   <div className="text-[11px] text-slate-500 truncate mt-0.5">{d.email}</div>
                   <div className="text-[10.5px] text-slate-400 mt-0.5 leading-snug">{d.desc}</div>

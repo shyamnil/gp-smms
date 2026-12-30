@@ -92,25 +92,25 @@ export default function AdminLayout() {
       {/* Header */}
       <header className="fixed top-0 inset-x-0 z-40 no-print">
         <div className="gov-strip text-white text-[10.5px] h-6 flex items-center justify-between px-3 sm:px-5"><span className="truncate font-medium">Government of West Bengal · Panchayats and Rural Development Department</span><span className="hidden sm:inline text-white/80">GP-SMMS Administrative Portal</span></div>
-        <div className="bg-orange-50 border-b border-orange-200 h-[60px] px-3 sm:px-4 flex items-center gap-3 shadow-sm">
-          <button className="lg:hidden p-2 -ml-1 text-slate-700 rounded-lg hover:bg-slate-100" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu className="w-5 h-5" /></button>
+        <div className="bg-orange-100 border-b border-orange-200 h-[60px] px-3 sm:px-4 flex items-center gap-3 shadow-sm">
+          <button className="lg:hidden p-2 -ml-1 text-slate-700 rounded-lg hover:bg-orange-100" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu className="w-5 h-5" /></button>
           <Link to="/admin" className="flex items-center gap-2.5 min-w-0">
             <img src="/images/wb-emblem.png" alt="Government of West Bengal emblem" className="h-10 w-auto object-contain shrink-0" />
             <div className="min-w-0 hidden sm:block"><div className="font-display font-bold text-gov-900 text-[17px] leading-tight">GP-SMMS</div><div className="text-[10px] text-slate-500 leading-tight truncate">Gram Panchayat Scheme Management System</div></div>
           </Link>
-          <div className="hidden xl:flex items-center gap-2 ml-4 pl-4 border-l border-slate-200 min-w-0">
+          <div className="hidden xl:flex items-center gap-2 ml-4 pl-4 border-l border-orange-200 min-w-0">
             <Landmark className="w-4 h-4 text-saffron-700 shrink-0" />
             <div className="min-w-0"><div className="text-[12px] font-semibold text-slate-800 truncate max-w-[260px]">{user?.office_name}</div><div className="text-[10px] text-slate-500">Office / Jurisdiction</div></div>
           </div>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <div ref={notifRef} className="relative">
-              <button onClick={() => { setNotifOpen((v) => !v); if (!notifOpen) loadNotifs(); }} className="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-gov-900" aria-label="Notifications"><Bell className="w-5 h-5" />{unread > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">{unread > 99 ? '99+' : unread}</span>}</button>
+              <button onClick={() => { setNotifOpen((v) => !v); if (!notifOpen) loadNotifs(); }} className="relative p-2 rounded-lg text-slate-600 hover:bg-orange-100 hover:text-gov-900" aria-label="Notifications"><Bell className="w-5 h-5" />{unread > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">{unread > 99 ? '99+' : unread}</span>}</button>
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-[min(92vw,380px)] bg-orange-50 rounded-xl border border-orange-200 shadow-2xl overflow-hidden">
-                  <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between"><div className="font-bold text-slate-900 text-sm">Notifications {unread > 0 && <span className="ml-1 text-[11px] font-semibold text-red-600">({unread} unread)</span>}</div><button onClick={markAll} className="text-[11px] font-semibold text-gov-800 hover:underline">Mark all read</button></div>
-                  <div className="max-h-[360px] overflow-y-auto scrollbar-thin divide-y divide-slate-100">
+                <div className="absolute right-0 mt-2 w-[min(92vw,380px)] bg-orange-100 rounded-xl border border-orange-200 shadow-2xl overflow-hidden">
+                  <div className="px-4 py-3 border-b border-orange-100 flex items-center justify-between"><div className="font-bold text-slate-900 text-sm">Notifications {unread > 0 && <span className="ml-1 text-[11px] font-semibold text-red-600">({unread} unread)</span>}</div><button onClick={markAll} className="text-[11px] font-semibold text-gov-800 hover:underline">Mark all read</button></div>
+                  <div className="max-h-[360px] overflow-y-auto scrollbar-thin divide-y divide-orange-100">
                     {notifs.length === 0 && <div className="p-5 text-sm text-slate-500 text-center">No notifications yet.</div>}
-                    {notifs.map((n) => <button key={n.id} onClick={() => markOne(n)} className={`w-full text-left px-4 py-3 hover:bg-orange-100/60 flex gap-2.5 ${n.is_read ? '' : 'bg-gov-50/60'}`}><span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${n.is_read ? 'bg-slate-200' : 'bg-saffron-600'}`} /><div className="min-w-0"><div className="text-[13px] font-semibold text-slate-800 leading-snug">{n.title}</div><div className="text-[12px] text-slate-600 mt-0.5 leading-snug">{n.message}</div><div className="text-[10.5px] text-slate-400 mt-1">{fmtDateTime(n.created_at)}</div></div></button>)}
+                    {notifs.map((n) => <button key={n.id} onClick={() => markOne(n)} className={`w-full text-left px-4 py-3 hover:bg-orange-100/60 flex gap-2.5 ${n.is_read ? '' : 'bg-gov-50/60'}`}><span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${n.is_read ? 'bg-orange-200' : 'bg-saffron-600'}`} /><div className="min-w-0"><div className="text-[13px] font-semibold text-slate-800 leading-snug">{n.title}</div><div className="text-[12px] text-slate-600 mt-0.5 leading-snug">{n.message}</div><div className="text-[10.5px] text-slate-400 mt-1">{fmtDateTime(n.created_at)}</div></div></button>)}
                   </div>
                 </div>
               )}
@@ -120,13 +120,13 @@ export default function AdminLayout() {
               <div className="min-w-0 leading-tight"><div className="text-[12px] font-bold text-slate-900 truncate max-w-[150px]">{user?.name}</div><div className="text-[10px] text-slate-500 truncate max-w-[150px]">{user?.role_label}{user?.designation ? ` · ${user.designation}` : ''}</div><div className="text-[10px] text-slate-400 truncate max-w-[190px]">{user?.mobile} · {user?.email}</div></div>
             </div>
             <div ref={profileRef} className="relative">
-              <button onClick={() => setProfileOpen((v) => !v)} className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-gov-900" aria-label="Profile menu"><CircleUser className="w-5 h-5" /><ChevronDown className="w-3 h-3 inline -ml-0.5" /></button>
+              <button onClick={() => setProfileOpen((v) => !v)} className="p-2 rounded-lg text-slate-600 hover:bg-orange-100 hover:text-gov-900" aria-label="Profile menu"><CircleUser className="w-5 h-5" /><ChevronDown className="w-3 h-3 inline -ml-0.5" /></button>
               {profileOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-orange-50 rounded-xl border border-orange-200 shadow-2xl overflow-hidden">
+                <div className="absolute right-0 mt-2 w-64 bg-orange-100 rounded-xl border border-orange-200 shadow-2xl overflow-hidden">
                   <div className="px-4 py-3 bg-orange-100/60 border-b border-orange-200"><div className="font-bold text-slate-900 text-sm">{user?.name}</div><div className="text-[11px] text-slate-500">{user?.role_label}</div><div className="text-[11px] text-slate-500 mt-1">{user?.mobile}</div><div className="text-[11px] text-slate-500 break-all">{user?.email}</div></div>
                   <div className="p-1.5">
-                    {!inspector && <Link to="/admin/profile" className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-100"><Building2 className="w-4 h-4" /> My GP profile</Link>}
-                    <button onClick={() => { setProfileOpen(false); setPwdOpen(true); setPwdError(''); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-slate-100"><KeyRound className="w-4 h-4" /> Change password</button>
+                    {!inspector && <Link to="/admin/profile" className="flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-orange-100"><Building2 className="w-4 h-4" /> My GP profile</Link>}
+                    <button onClick={() => { setProfileOpen(false); setPwdOpen(true); setPwdError(''); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-slate-700 hover:bg-orange-100"><KeyRound className="w-4 h-4" /> Change password</button>
                     <button onClick={doLogout} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-semibold text-red-700 hover:bg-red-50"><LogOut className="w-4 h-4" /> Sign out</button>
                   </div>
                 </div>
@@ -161,7 +161,7 @@ export default function AdminLayout() {
           )}
           <Outlet />
         </main>
-        <footer className="no-print border-t border-orange-200 bg-orange-50 px-4 py-4 mt-4">
+        <footer className="no-print border-t border-orange-200 bg-orange-100 px-4 py-4 mt-4">
           <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
             <span>© 2026 Panchayats and Rural Development Department, Government of West Bengal · GP-SMMS v1.0.0</span>
             <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"><span className="inline-flex items-center gap-1"><Phone className="w-3 h-3" /> Helpdesk: 033-2335-3334</span><span className="inline-flex items-center gap-1"><Mail className="w-3 h-3" /> micprd2022@gmail.com</span><span className="text-amber-700 font-semibold">Test data only</span></span>
