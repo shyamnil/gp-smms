@@ -10,7 +10,7 @@
 }
 
 @layer components {
-  .gov-strip { background: linear-gradient(90deg, #14532d 0%, #186242 55%, #c2410c 55%, #ea580c 100%); }
+  .gov-strip { background: linear-gradient(90deg, #9a3412 0%, #c2410c 55%, #ea580c 100%); }
   .card { @apply bg-orange-50 rounded-xl border border-orange-200 shadow-card; }
   .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-gov-600 focus:outline-none focus:ring-2 focus:ring-gov-600/20 disabled:bg-slate-100 disabled:text-slate-500; }
   .label { @apply block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5; }
@@ -20,7 +20,7 @@
   .table-base tbody td { @apply px-4 py-3 align-top text-slate-700; }
   .table-base tbody tr { @apply border-b border-orange-100 last:border-0 hover:bg-orange-100/60; }
   .kpi-card { @apply card p-4 sm:p-5 relative overflow-hidden; }
-  .hero-pattern { background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,.08) 0, transparent 32%), radial-gradient(circle at 85% 80%, rgba(249,115,22,.15) 0, transparent 34%), linear-gradient(135deg, #0f3d23 0%, #14532d 52%, #186242 100%); }
+  .hero-pattern { background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,.10) 0, transparent 32%), radial-gradient(circle at 85% 80%, rgba(255,237,213,.18) 0, transparent 34%), linear-gradient(135deg, #9a3412 0%, #c2410c 52%, #ea580c 100%); }
   .saffron-rule { height: 3px; background: linear-gradient(90deg, #f97316 0%, #fbbf24 45%, #ffffff 45%, #15803d 55%, #15803d 100%); }
   .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
   .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }

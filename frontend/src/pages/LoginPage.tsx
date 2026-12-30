@@ -36,18 +36,18 @@ export default function LoginPage() {
       <div className="hero-pattern text-white p-6 sm:p-10 lg:p-14 flex flex-col relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
         <div className="relative flex items-center justify-between gap-3">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-gov-100 hover:text-white"><ArrowLeft className="w-4 h-4" /> Back to home</Link>
+          <Link to="/" className="inline-flex items-center gap-2 text-sm text-orange-50 hover:text-white"><ArrowLeft className="w-4 h-4" /> Back to home</Link>
           <img src="/images/wb-emblem.png" alt="Government of West Bengal emblem" className="h-16 w-auto object-contain brightness-0 invert opacity-90" />
         </div>
         <div className="relative my-auto py-10 max-w-xl">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-amber-100"><ShieldCheck className="w-3.5 h-3.5" /> Secure administrative access</div>
-          <h1 className="font-display text-3xl sm:text-[40px] font-bold leading-[1.1] mt-5">GP-SMMS<br /><span className="text-amber-300">Administrative Portal</span></h1>
-          <p className="text-gov-100/90 text-sm sm:text-base mt-4 leading-relaxed">Sign in with your official GP-SMMS account. Your menu, data and approval powers are limited to your role and administrative jurisdiction.</p>
+          <h1 className="font-display text-3xl sm:text-[40px] font-bold leading-[1.1] mt-5">GP-SMMS<br /><span className="text-amber-200">Administrative Portal</span></h1>
+          <p className="text-orange-50/95 text-sm sm:text-base mt-4 leading-relaxed">Sign in with your official GP-SMMS account. Your menu, data and approval powers are limited to your role and administrative jurisdiction.</p>
           <div className="mt-7 space-y-3 text-sm">
-            {['Seven-level role hierarchy from Super Admin to GP Admin and Inspection User', 'Jurisdiction-based access — no cross-district or cross-GP data', 'Every approval and status change is recorded in the audit log', 'Token-protected REST API shared with GeoTrack and Inspection mobile apps'].map((t) => <div key={t} className="flex gap-2.5 items-start"><CheckCircle2 className="w-4 h-4 text-amber-300 mt-0.5 shrink-0" /><span className="text-gov-100/90 leading-snug">{t}</span></div>)}
+            {['Seven-level role hierarchy from Super Admin to GP Admin and Inspection User', 'Jurisdiction-based access — no cross-district or cross-GP data', 'Every approval and status change is recorded in the audit log', 'Token-protected REST API shared with GeoTrack and Inspection mobile apps'].map((t) => <div key={t} className="flex gap-2.5 items-start"><CheckCircle2 className="w-4 h-4 text-amber-300 mt-0.5 shrink-0" /><span className="text-orange-50/95 leading-snug">{t}</span></div>)}
           </div>
         </div>
-        <div className="relative text-[11px] text-gov-200/80">Panchayats and Rural Development Department · Government of West Bengal · GP-SMMS v1.0.0</div>
+        <div className="relative text-[11px] text-orange-100/90">Panchayats and Rural Development Department · Government of West Bengal · GP-SMMS v1.0.0</div>
       </div>
 
       <div className="flex items-center justify-center p-5 sm:p-8 lg:p-10">
