@@ -88,7 +88,7 @@ export default function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-orange-50">
       {/* Header */}
       <header className="fixed top-0 inset-x-0 z-40 no-print">
         <div className="gov-strip text-white text-[10.5px] h-6 flex items-center justify-between px-3 sm:px-5"><span className="truncate font-medium">Government of West Bengal · Panchayats and Rural Development Department</span><span className="hidden sm:inline text-white/80">GP-SMMS Administrative Portal</span></div>
@@ -161,7 +161,7 @@ export default function AdminLayout() {
           )}
           <Outlet />
         </main>
-        <footer className="no-print border-t border-slate-200 bg-white px-4 py-4 mt-4">
+        <footer className="no-print border-t border-orange-200 bg-orange-50 px-4 py-4 mt-4">
           <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
             <span>© 2026 Panchayats and Rural Development Department, Government of West Bengal · GP-SMMS v1.0.0</span>
             <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"><span className="inline-flex items-center gap-1"><Phone className="w-3 h-3" /> Helpdesk: 033-2335-3334</span><span className="inline-flex items-center gap-1"><Mail className="w-3 h-3" /> micprd2022@gmail.com</span><span className="text-amber-700 font-semibold">Test data only</span></span>

@@ -59,7 +59,7 @@ export default function HomePage() {
       </section>
 
       {/* Stats band */}
-      <section className="bg-white border-b border-slate-200 relative z-10">
+      <section className="bg-orange-50 border-b border-orange-200 relative z-10">
         <div className="max-w-7xl mx-auto px-4 -mt-7 sm:-mt-9 relative z-10">
           <div className="card shadow-lift grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 divide-x divide-y xl:divide-y-0 divide-slate-100 overflow-hidden">
             <Stat icon={<Landmark className="w-5 h-5" />} label="Gram Panchayats" value={stats.gram_panchayats} sub={`${stats.blocks} blocks · ${stats.districts} districts`} />
@@ -101,7 +101,7 @@ export default function HomePage() {
       </section>
 
       {/* Recent works + notices */}
-      <section className="bg-white border-y border-slate-200">
+      <section className="bg-orange-50 border-y border-orange-200">
         <div className="max-w-7xl mx-auto px-4 py-14 grid lg:grid-cols-[1.6fr_0.9fr] gap-8">
           <div>
             <div className="flex items-end justify-between gap-3 mb-4">
@@ -191,7 +191,7 @@ export default function HomePage() {
       </section>
 
       {/* Leadership details */}
-      <section className="bg-white border-t border-slate-200">
+      <section className="bg-orange-50 border-t border-orange-200">
         <div className="max-w-7xl mx-auto px-4 py-12">
           <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 items-center">
             <div>

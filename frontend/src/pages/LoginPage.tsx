@@ -32,7 +32,7 @@ export default function LoginPage() {
   const useAccount = (email: string) => { setLoginId(email); setPassword('Wb@123456'); setError(''); };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[1.05fr_0.95fr] bg-slate-50">
+    <div className="min-h-screen grid lg:grid-cols-[1.05fr_0.95fr] bg-orange-50">
       <div className="hero-pattern text-white p-6 sm:p-10 lg:p-14 flex flex-col relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
         <div className="relative flex items-center justify-between gap-3">
