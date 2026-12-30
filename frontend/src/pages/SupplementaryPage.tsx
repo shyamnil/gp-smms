@@ -27,6 +27,8 @@ export default function SupplementaryPage() {
   const [gpSansads, setGpSansads] = useState<any[]>([]);
   const [newItems, setNewItems] = useState<any[]>([]);
   const [nItem, setNItem] = useState<any>(emptyNew);
+  const [newMainItems, setNewMainItems] = useState<any[]>([]);
+  const [aItem, setAItem] = useState<any>(emptyNew);
   const [creating, setCreating] = useState(false);
 
   // Detail modal
@@ -40,6 +42,7 @@ export default function SupplementaryPage() {
   const [docFile, setDocFile] = useState<File | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [addItem, setAddItem] = useState<any>(emptyNew);
+  const [aAddItem, setAAddItem] = useState<any>(emptyNew);
   const [availAbandoned, setAvailAbandoned] = useState<any[]>([]);
   const [busy, setBusy] = useState(false);
 
@@ -85,7 +88,7 @@ export default function SupplementaryPage() {
       setAbandonedAvail(ab.data || []); setGpSansads(prof.sansads || []);
     } catch { setAbandonedAvail([]); setGpSansads([]); }
   };
-  useEffect(() => { if (createOpen) { setPickedAbandoned([]); setNewItems([]); setNItem(emptyNew); prepCreate(); } }, [createOpen, cForm.gp_id, cForm.financial_year_id]);
+  useEffect(() => { if (createOpen) { setPickedAbandoned([]); setNewItems([]); setNItem(emptyNew); setNewMainItems([]); setAItem(emptyNew); prepCreate(); } }, [createOpen, cForm.gp_id, cForm.financial_year_id]);
   const openCreate = () => {
     const fy = options?.financial_years.find((f: any) => f.is_active) || options?.financial_years[0];
     setCForm({ gp_id: isGp ? String(user?.office?.gp_id || '') : String(options?.gram_panchayats[0]?.id || ''), financial_year_id: filters.financial_year_id || String(fy?.id || ''), title: '', origin_level: isBlock ? 'Block' : 'GP' });
@@ -96,14 +99,19 @@ export default function SupplementaryPage() {
     if (!nItem.name.trim() || !nItem.fund_id || !nItem.sansad_id || !nItem.amount) { toast.error('For a new activity, enter name, fund, Sansad and amount.'); return; }
     setNewItems([...newItems, { ...nItem, name: nItem.name.trim(), amount: Number(nItem.amount) }]); setNItem(emptyNew);
   };
+  const addMainRow = () => {
+    if (!aItem.name.trim() || !aItem.fund_id || !aItem.amount) { toast.error('For a Section A activity, enter name, fund and amount.'); return; }
+    setNewMainItems([...newMainItems, { ...aItem, name: aItem.name.trim(), amount: Number(aItem.amount) }]); setAItem(emptyNew);
+  };
   const createPlan = async () => {
     if (!gpIdForCreate) { toast.error('Select a Gram Panchayat.'); return; }
     if (!cForm.title.trim()) { toast.error('Plan title is required.'); return; }
-    if (pickedAbandoned.length === 0 && newItems.length === 0) { toast.error('Add at least one abandoned activity or one new activity.'); return; }
+    if (pickedAbandoned.length === 0 && newMainItems.length === 0 && newItems.length === 0) { toast.error('Add at least one activity in Section A or Section B.'); return; }
     setCreating(true);
     try {
       const items: any[] = [];
       pickedAbandoned.forEach((aid) => { const ab = abandonedAvail.find((x) => x.activity_id === aid); if (ab) items.push({ item_type: 'Abandoned', activity_id: ab.activity_id, amount: ab.amount }); });
+      newMainItems.forEach((it) => items.push({ item_type: 'Abandoned', ...it }));
       newItems.forEach((it) => items.push({ item_type: 'New', ...it }));
       const d = await api.post('/supplementary', { gp_id: Number(gpIdForCreate), financial_year_id: Number(cForm.financial_year_id), title: cForm.title.trim(), origin_level: isSuper ? cForm.origin_level : (isBlock ? 'Block' : 'GP'), items });
       toast.success(d.message || 'Supplementary plan saved as draft.'); setCreateOpen(false); await load(); loadDetail(d.id);
@@ -148,8 +156,14 @@ export default function SupplementaryPage() {
     catch { setAvailAbandoned([]); }
   };
   const openAddItem = async () => {
-    setAddItem(emptyNew); setAddOpen(true);
+    setAddItem(emptyNew); setAAddItem(emptyNew); setAddOpen(true);
     await loadAddOptions();
+  };
+  const addManualAbandoned = async () => {
+    if (!aAddItem.name.trim() || !aAddItem.fund_id || !aAddItem.amount) { toast.error('For Section A, enter name, fund and amount.'); return; }
+    setBusy(true);
+    try { const d = await api.post(`/supplementary/${detailId}/items`, { item_type: 'Abandoned', ...aAddItem, name: aAddItem.name.trim(), amount: Number(aAddItem.amount) }); toast.success(d.message); setAAddItem(emptyNew); await refreshAll(); }
+    catch (e: any) { toast.error(e.message); } finally { setBusy(false); }
   };
   const addNewItem = async () => {
     if (!addItem.name.trim() || !addItem.fund_id || !addItem.sansad_id || !addItem.amount) { toast.error('Enter name, fund, Sansad and amount.'); return; }
@@ -234,7 +248,7 @@ export default function SupplementaryPage() {
       </Card>
 
       {/* Create modal */}
-      <Modal open={createOpen} onClose={() => setCreateOpen(false)} title="New supplementary plan" subtitle="Section A is the main plan: add abandoned activities that were approved earlier through this portal (optional). Section B is the supplementary / replacement plan: add one or more new activities. If a scheme was entered in another fund or another portal, write it as a new activity in Section B. New activities receive unique codes immediately but join the approved plan only after District approval." size="xl"
+      <Modal open={createOpen} onClose={() => setCreateOpen(false)} title="New supplementary plan" subtitle="Section A is the main plan: add abandoned activities approved earlier through this portal, or write a new main plan activity. Section B is the supplementary / replacement plan: add one or more new activities. Both sections have an add-activity option. New activities receive unique codes immediately but join the approved plan only after District approval." size="xl"
         footer={<><Button variant="outline" onClick={() => setCreateOpen(false)}>Cancel</Button><Button loading={creating} onClick={createPlan}><Send className="w-4 h-4" /> Save draft & open plan</Button></>}>
         <div className="grid md:grid-cols-2 gap-3.5">
           <Field label="Gram Panchayat" required><Select value={isGp ? String(user?.office?.gp_id || '') : cForm.gp_id} onChange={(e) => setCForm({ ...cForm, gp_id: e.target.value })} disabled={isGp}>{options?.gram_panchayats.map((g: any) => <option key={g.id} value={g.id}>{g.name} GP</option>)}</Select></Field>
@@ -243,14 +257,28 @@ export default function SupplementaryPage() {
           {isSuper && <Field label="Originating office" className="md:col-span-2"><Select value={cForm.origin_level} onChange={(e) => setCForm({ ...cForm, origin_level: e.target.value })}><option value="GP">Gram Panchayat (GP → Sub-Division → Block → District)</option><option value="Block">Block (direct to District; bypasses Sub-Division)</option></Select></Field>}
         </div>
         <div className="mt-5 rounded-xl border border-slate-200 overflow-hidden">
-          <div className="bg-red-50 border-b border-red-100 px-4 py-2.5 flex items-center gap-2"><Ban className="w-4 h-4 text-red-700" /><span className="text-sm font-bold text-red-900">Section A · Main plan · Abandoned activities</span><span className="text-[11px] text-red-700 ml-auto">Optional · add abandoned activities if available · Added: {pickedAbandoned.length}</span></div>
-          <div className="px-4 py-2 bg-red-50/40 border-b border-red-100 text-[11px] text-slate-600">Only activities approved earlier through this portal appear here. If the activity was not approved earlier from this portal, do not wait for it: add it as a new activity in Section B.</div>
-          {abandonedAvail.length === 0 ? <div className="px-4 py-4 text-xs text-slate-500">No unused abandoned approved activities are available for this GP and financial year. You can still add new activities in Section B. Approved activities can be abandoned from the Activities page first.</div> : (
+          <div className="bg-red-50 border-b border-red-100 px-4 py-2.5 flex items-center gap-2"><Ban className="w-4 h-4 text-red-700" /><span className="text-sm font-bold text-red-900">Section A · Main plan · Add abandoned or new activity</span><span className="text-[11px] text-red-700 ml-auto">Optional · Added: {pickedAbandoned.length + newMainItems.length}</span></div>
+          <div className="px-4 py-2 bg-red-50/40 border-b border-red-100 text-[11px] text-slate-600">Select abandoned activities approved earlier through this portal, or write a new main plan activity below if the work was entered in another fund or another portal.</div>
+          {abandonedAvail.length === 0 ? <div className="px-4 py-4 text-xs text-slate-500">No unused abandoned approved activities are available for this GP and financial year. You can still write a new main plan activity below or add new activities in Section B.</div> : (
             <div className="divide-y divide-slate-100">{abandonedAvail.map((a: any) => {
               const picked = pickedAbandoned.includes(a.activity_id);
               return <div key={a.activity_id} className="flex items-start gap-3 px-4 py-3 hover:bg-slate-50"><div className="min-w-0 flex-1"><div className="text-[13px] font-semibold text-slate-900">{a.name}</div><div className="text-[11px] text-slate-500 font-mono">{a.activity_code} · {a.fund_name}</div><div className="text-[11px] text-red-700 mt-0.5">Reason: {a.reason}</div></div><div className="flex items-center gap-2 shrink-0"><div className="text-[13px] font-bold text-slate-800 whitespace-nowrap">{money(a.amount)}</div>{picked ? <Button size="xs" variant="outline" onClick={() => setPickedAbandoned(pickedAbandoned.filter((x) => x !== a.activity_id))}><X className="w-3.5 h-3.5" /> Added · Remove</Button> : <Button size="xs" variant="secondary" onClick={() => setPickedAbandoned([...pickedAbandoned, a.activity_id])}><Plus className="w-3.5 h-3.5" /> Add</Button>}</div></div>;
             })}</div>
           )}
+          <div className="p-4 border-t border-red-100 bg-red-50/20">
+            <div className="text-xs font-bold text-red-900 mb-2">Add a new activity to Section A (main plan)</div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <Field label="Activity name" required className="sm:col-span-2 lg:col-span-4"><Input value={aItem.name} onChange={(e) => setAItem({ ...aItem, name: e.target.value })} placeholder="e.g. Construction of drain from Chandan Saha house" /></Field>
+              <Field label="Fund" required><Select value={aItem.fund_id} onChange={(e) => setAItem({ ...aItem, fund_id: e.target.value })}><option value="">Select fund</option>{options?.funds.map((f: any) => <option key={f.id} value={f.id}>{f.name}</option>)}</Select></Field>
+              <Field label="Sansad"><Select value={aItem.sansad_id} onChange={(e) => setAItem({ ...aItem, sansad_id: e.target.value })}><option value="">Select Sansad</option>{gpSansads.map((s: any) => <option key={s.id} value={s.id}>Sansad {s.number} – {s.name}</option>)}</Select></Field>
+              <Field label="Sector"><Select value={aItem.scheme_category} onChange={(e) => setAItem({ ...aItem, scheme_category: e.target.value })}><option value="">Select sector</option>{options?.scheme_categories.map((c: string) => <option key={c}>{c}</option>)}</Select></Field>
+              <Field label="Sanctioned amount (₹)" required><Input type="number" min={1} value={aItem.amount} onChange={(e) => setAItem({ ...aItem, amount: e.target.value })} /></Field>
+              <Field label="Location" className="sm:col-span-2"><Input value={aItem.location} onChange={(e) => setAItem({ ...aItem, location: e.target.value })} placeholder="Village / landmark" /></Field>
+              <Field label="Reason" className="sm:col-span-2"><Input value={aItem.remarks} onChange={(e) => setAItem({ ...aItem, remarks: e.target.value })} placeholder="e.g. Land dispute, local public objection, scheme not in portal" /></Field>
+            </div>
+            <div className="mt-3 flex justify-end"><Button size="sm" variant="secondary" onClick={addMainRow}><Plus className="w-3.5 h-3.5" /> Add this activity to Section A</Button></div>
+            {newMainItems.length > 0 && <div className="mt-3 divide-y divide-slate-100 border border-slate-200 rounded-lg bg-white">{newMainItems.map((it, i) => <div key={i} className="px-3 py-2.5 flex items-center justify-between gap-2"><div className="min-w-0"><div className="text-[13px] font-semibold text-slate-800">{it.name}</div><div className="text-[11px] text-slate-500">{options?.funds.find((f: any) => Number(f.id) === Number(it.fund_id))?.name}{it.scheme_category ? ` · ${it.scheme_category}` : ''}{it.remarks ? ` · ${it.remarks}` : ''}</div></div><div className="flex items-center gap-2 shrink-0"><span className="text-[13px] font-bold">{money(it.amount)}</span><button onClick={() => setNewMainItems(newMainItems.filter((_, x) => x !== i))} className="p-1 text-slate-400 hover:text-red-600" title="Remove row"><Trash2 className="w-4 h-4" /></button></div></div>)}</div>}
+          </div>
         </div>
         <div className="mt-4 rounded-xl border border-slate-200 overflow-hidden">
           <div className="bg-gov-50 border-b border-gov-100 px-4 py-2.5 flex items-center gap-2"><Plus className="w-4 h-4 text-gov-800" /><span className="text-sm font-bold text-gov-900">Section B · Supplementary / replacement plan · Add new activities</span><span className="text-[11px] text-gov-700 ml-auto">Added: {newItems.length} · {money(newItems.reduce((s, it) => s + Number(it.amount || 0), 0))}</span></div><div className="px-4 py-2 bg-gov-50/40 border-b border-gov-100 text-[11px] text-slate-600">Write any new or replacement scheme here, including a scheme entered in another fund or another portal. This is the Section B list of the Annexure B template.</div>
@@ -351,9 +379,22 @@ export default function SupplementaryPage() {
       )}
 
       {/* Add item sub-modal (nested) */}
-      <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add item to draft plan" subtitle="Section A: select abandoned activities from the main plan. Section B: add new or replacement activities, including schemes entered in another fund or portal. Both options stay available until you close this window." size="lg" footer={<><Button variant="outline" onClick={() => setAddOpen(false)}>Done</Button><Button loading={busy} onClick={addNewItem}><Plus className="w-4 h-4" /> Add new activity</Button></>}>
+      <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add item to draft plan" subtitle="Section A (main plan): select abandoned activities or write a new activity. Section B (supplementary / replacement plan): add new or replacement activities, including schemes entered in another fund or portal. Both options stay available until you close this window." size="lg" footer={<><Button variant="outline" onClick={() => setAddOpen(false)}>Done</Button><Button loading={busy} onClick={addNewItem}><Plus className="w-4 h-4" /> Add new activity to Section B</Button></>}>
         <div className="space-y-4">
-          <div className="rounded-xl border border-red-200 overflow-hidden"><div className="bg-red-50 px-3 py-2 text-xs font-bold text-red-900">Section A · Add an abandoned activity</div>{availAbandoned.length === 0 ? <div className="px-3 py-3 text-xs text-slate-500 border-t border-red-100">No unused abandoned approved activities are available for this GP and financial year. You can still add new activities below.</div> : availAbandoned.map((a: any) => <div key={a.activity_id} className="px-3 py-2 flex items-center justify-between gap-2 border-t border-red-100"><div className="min-w-0"><div className="text-[12.5px] font-semibold text-slate-800">{a.name}</div><div className="text-[11px] text-slate-500 font-mono">{a.activity_code} · {money(a.amount)}</div></div><Button size="xs" variant="outline" loading={busy} onClick={() => addAbandoned(a.activity_id)}>Add</Button></div>)}</div>
+          <div className="rounded-xl border border-red-200 overflow-hidden"><div className="bg-red-50 px-3 py-2 text-xs font-bold text-red-900">Section A · Main plan · Add an abandoned or new activity</div>{availAbandoned.length === 0 ? <div className="px-3 py-3 text-xs text-slate-500 border-t border-red-100">No unused abandoned approved activities are available for this GP and financial year. You can still add a new main plan activity below or add new activities in Section B.</div> : availAbandoned.map((a: any) => <div key={a.activity_id} className="px-3 py-2 flex items-center justify-between gap-2 border-t border-red-100"><div className="min-w-0"><div className="text-[12.5px] font-semibold text-slate-800">{a.name}</div><div className="text-[11px] text-slate-500 font-mono">{a.activity_code} · {money(a.amount)}</div></div><Button size="xs" variant="outline" loading={busy} onClick={() => addAbandoned(a.activity_id)}>Add</Button></div>)}
+            <div className="p-3 border-t border-red-100 bg-red-50/20">
+              <div className="text-[11px] font-bold text-red-900 mb-2">Add a new activity to Section A (main plan)</div>
+              <div className="grid sm:grid-cols-2 gap-2.5">
+                <Field label="Activity name" required className="sm:col-span-2"><Input value={aAddItem.name} onChange={(e) => setAAddItem({ ...aAddItem, name: e.target.value })} /></Field>
+                <Field label="Fund" required><Select value={aAddItem.fund_id} onChange={(e) => setAAddItem({ ...aAddItem, fund_id: e.target.value })}><option value="">Select fund</option>{options?.funds.map((f: any) => <option key={f.id} value={f.id}>{f.name}</option>)}</Select></Field>
+                <Field label="Sansad"><Select value={aAddItem.sansad_id} onChange={(e) => setAAddItem({ ...aAddItem, sansad_id: e.target.value })}><option value="">Select Sansad</option>{gpSansads.map((s: any) => <option key={s.id} value={s.id}>Sansad {s.number} – {s.name}</option>)}</Select></Field>
+                <Field label="Sector"><Select value={aAddItem.scheme_category} onChange={(e) => setAAddItem({ ...aAddItem, scheme_category: e.target.value })}><option value="">Select sector</option>{options?.scheme_categories.map((c: string) => <option key={c}>{c}</option>)}</Select></Field>
+                <Field label="Amount (₹)" required><Input type="number" min={1} value={aAddItem.amount} onChange={(e) => setAAddItem({ ...aAddItem, amount: e.target.value })} /></Field>
+                <Field label="Reason" className="sm:col-span-2"><Input value={aAddItem.remarks} onChange={(e) => setAAddItem({ ...aAddItem, remarks: e.target.value })} placeholder="e.g. Land dispute, local public objection, scheme not in portal" /></Field>
+              </div>
+              <div className="mt-2 flex justify-end"><Button size="xs" variant="secondary" loading={busy} onClick={addManualAbandoned}><Plus className="w-3.5 h-3.5" /> Add activity to Section A</Button></div>
+            </div>
+          </div>
           <div className="rounded-xl border border-gov-200 p-3"><div className="text-xs font-bold text-gov-900 mb-2">Section B · Supplementary / replacement plan · Add a new activity</div><div className="grid sm:grid-cols-2 gap-2.5"><Field label="Activity name" required className="sm:col-span-2"><Input value={addItem.name} onChange={(e) => setAddItem({ ...addItem, name: e.target.value })} /></Field><Field label="Fund" required><Select value={addItem.fund_id} onChange={(e) => setAddItem({ ...addItem, fund_id: e.target.value })}><option value="">Select fund</option>{options?.funds.map((f: any) => <option key={f.id} value={f.id}>{f.name}</option>)}</Select></Field><Field label="Sansad" required><Select value={addItem.sansad_id} onChange={(e) => setAddItem({ ...addItem, sansad_id: e.target.value })}><option value="">Select Sansad</option>{gpSansads.map((s: any) => <option key={s.id} value={s.id}>Sansad {s.number} – {s.name}</option>)}</Select></Field><Field label="Sector"><Select value={addItem.scheme_category} onChange={(e) => setAddItem({ ...addItem, scheme_category: e.target.value })}><option value="">Select sector</option>{options?.scheme_categories.map((c: string) => <option key={c}>{c}</option>)}</Select></Field><Field label="Amount (₹)" required><Input type="number" min={1} value={addItem.amount} onChange={(e) => setAddItem({ ...addItem, amount: e.target.value })} /></Field><Field label="Location" className="sm:col-span-2"><Input value={addItem.location} onChange={(e) => setAddItem({ ...addItem, location: e.target.value })} /></Field><Field label="Reason for supplementary plan" className="sm:col-span-2"><Input value={addItem.remarks} onChange={(e) => setAddItem({ ...addItem, remarks: e.target.value })} placeholder="e.g. Land dispute, local public objection, damage after monsoon" /></Field></div></div>
         </div>
       </Modal>

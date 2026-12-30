@@ -100,6 +100,9 @@ class SupplementaryController extends Controller
             foreach ($data['items'] as $i => $item) if ($item['item_type'] === 'New') {
                 foreach (['name', 'fund_id', 'sansad_id', 'amount'] as $req) if (empty($item[$req])) return response()->json(['message' => 'New activity row ' . ($i + 1) . ' needs ' . str_replace('_', ' ', $req) . '.', 'errors' => ["items.{$i}.{$req}" => ['Required for new activity.']]], 422);
             }
+            foreach ($data['items'] as $i => $item) if ($item['item_type'] === 'Abandoned' && empty($item['activity_id'])) {
+                foreach (['name', 'fund_id', 'amount'] as $req) if (empty($item[$req])) return response()->json(['message' => 'Section A activity row ' . ($i + 1) . ' needs ' . str_replace('_', ' ', $req) . '.', 'errors' => ["items.{$i}.{$req}" => ['Required for Section A activity.']]], 422);
+            }
         }
         try {
             $result = DB::transaction(function () use ($data, $actor, $origin) {
@@ -142,7 +145,9 @@ class SupplementaryController extends Controller
         ]);
         if ($data['item_type'] === 'New') {
             foreach (['name', 'fund_id', 'sansad_id', 'amount'] as $req) if (empty($data[$req])) return response()->json(['message' => str_replace('_', ' ', ucfirst($req)) . ' is required for a new activity.'], 422);
-        } else if (empty($data['activity_id'])) return response()->json(['message' => 'Select an abandoned activity.'], 422);
+        } else if (empty($data['activity_id'])) {
+            foreach (['name', 'fund_id', 'amount'] as $req) if (empty($data[$req])) return response()->json(['message' => str_replace('_', ' ', ucfirst($req)) . ' is required for a Section A main plan activity.'], 422);
+        }
         $gp = DB::table('gram_panchayats')->find($plan->gp_id);
         try { $itemId = DB::transaction(fn () => $this->insertItem($planId, $data, $gp, $request->user())); }
         catch (\RuntimeException $e) { return response()->json(['message' => $e->getMessage()], 422); }
@@ -370,6 +375,21 @@ class SupplementaryController extends Controller
     {
         $plan = DB::table('supplementary_plans')->find($planId);
         if ($data['item_type'] === 'Abandoned') {
+            if (empty($data['activity_id'])) {
+                if (!DB::table('funds')->where('id', $data['fund_id'])->exists()) throw new \RuntimeException('The selected fund was not found.');
+                if (!empty($data['sansad_id']) && !DB::table('sansads')->where('id', $data['sansad_id'])->where('gp_id', $gp->id)->exists()) throw new \RuntimeException('Selected Sansad does not belong to this Gram Panchayat.');
+                $fy = DB::table('financial_years')->find($plan->financial_year_id);
+                $code = $this->nextActivityCode($gp, $fy);
+                $reason = trim((string) ($data['remarks'] ?? '')) ?: 'Added in Section A of the supplementary plan as a main plan activity.';
+                $actId = DB::table('activities')->insertGetId([
+                    'gp_id' => $gp->id, 'financial_year_id' => $plan->financial_year_id, 'fund_id' => $data['fund_id'], 'sansad_id' => $data['sansad_id'] ?? null,
+                    'activity_code' => $code, 'name' => $data['name'], 'description' => $data['description'] ?? null, 'plan_type' => 'Annual',
+                    'scheme_category' => $data['scheme_category'] ?? null, 'estimated_amount' => $data['amount'], 'location' => $data['location'] ?? null,
+                    'status' => StatusEngine::PLAN_APPROVED, 'created_by' => $actor->id, 'created_at' => now(), 'updated_at' => now(),
+                ]);
+                DB::table('abandoned_activities')->insert(['activity_id' => $actId, 'gp_id' => $gp->id, 'reason' => $reason, 'abandoned_by' => $actor->id, 'abandoned_at' => now(), 'is_used_in_supplementary' => 1, 'created_at' => now(), 'updated_at' => now()]);
+                return DB::table('supplementary_items')->insertGetId(['plan_id' => $planId, 'activity_id' => $actId, 'item_type' => 'Abandoned', 'name' => $data['name'], 'fund_id' => $data['fund_id'], 'sansad_id' => $data['sansad_id'] ?? null, 'amount' => $data['amount'], 'remarks' => $reason, 'created_at' => now(), 'updated_at' => now()]);
+            }
             $ab = DB::table('abandoned_activities')->join('activities', 'activities.id', '=', 'abandoned_activities.activity_id')
                 ->where('abandoned_activities.activity_id', $data['activity_id'])->where('abandoned_activities.gp_id', $gp->id)
                 ->where('activities.financial_year_id', $plan->financial_year_id)->select('abandoned_activities.*', 'activities.estimated_amount')->first();
