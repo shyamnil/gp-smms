@@ -21,7 +21,7 @@
   .table-base tbody tr { @apply border-b border-orange-100 last:border-0 hover:bg-orange-100/60; }
   .kpi-card { @apply card p-4 sm:p-5 relative overflow-hidden; }
   .hero-pattern { background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,.10) 0, transparent 32%), radial-gradient(circle at 85% 80%, rgba(255,237,213,.18) 0, transparent 34%), linear-gradient(135deg, #9a3412 0%, #c2410c 52%, #ea580c 100%); }
-  .saffron-rule { height: 3px; background: linear-gradient(90deg, #f97316 0%, #fbbf24 45%, #ffffff 45%, #15803d 55%, #15803d 100%); }
+  .saffron-rule { height: 3px; background: linear-gradient(90deg, #9a3412 0%, #ea580c 45%, #ffffff 45%, #f97316 55%, #fb923c 100%); }
   .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
   .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
 }

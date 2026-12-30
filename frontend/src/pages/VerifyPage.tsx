@@ -16,7 +16,7 @@ export default function VerifyPage() {
       <Card className="mt-5 p-6 sm:p-8">
         {state.loading ? <Spinner label="Verifying report…" /> : state.data?.valid ? (
           <div>
-            <div className="flex items-center gap-3"><div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><BadgeCheck className="w-7 h-7" /></div><div><h1 className="text-2xl font-bold text-slate-900">Report verified</h1><p className="text-sm text-slate-500">This verification ID was issued by GP-SMMS.</p></div></div>
+            <div className="flex items-center gap-3"><div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center"><BadgeCheck className="w-7 h-7" /></div><div><h1 className="text-2xl font-bold text-slate-900">Report verified</h1><p className="text-sm text-slate-500">This verification ID was issued by GP-SMMS.</p></div></div>
             <div className="mt-6 rounded-xl border border-slate-200 divide-y divide-slate-100">
               {[['Report title', state.data.report.title], ['Report type', state.data.report.report_type.replace(/_/g, ' ')], ['Gram Panchayat', state.data.report.gp_name], ['Financial year', state.data.report.fy_name || 'All years'], ['Verification ID', state.data.report.verification_id], ['Published on', fmtDate(state.data.report.published_at)]].map(([k, v]) => (
                 <div key={k} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1"><div className="text-xs font-semibold uppercase tracking-wide text-slate-500 sm:w-48">{k}</div><div className="text-sm font-semibold text-slate-900 break-all">{v || '—'}</div></div>

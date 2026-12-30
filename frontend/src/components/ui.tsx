@@ -12,8 +12,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="fixed z-[100] right-4 top-4 space-y-2 w-[min(92vw,380px)] no-print">
         {items.map((t) => (
-          <div key={t.id} className={`flex gap-2.5 items-start rounded-xl border px-4 py-3 text-sm shadow-lift bg-orange-50 ${t.kind === 'success' ? 'border-emerald-200 text-emerald-900' : t.kind === 'error' ? 'border-red-200 text-red-900' : 'border-sky-200 text-sky-900'}`}>
-            {t.kind === 'success' ? <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" /> : t.kind === 'error' ? <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" /> : <Info className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />}
+          <div key={t.id} className={`flex gap-2.5 items-start rounded-xl border px-4 py-3 text-sm shadow-lift bg-orange-50 ${t.kind === 'success' ? 'border-orange-300 text-orange-900' : t.kind === 'error' ? 'border-red-200 text-red-900' : 'border-sky-200 text-sky-900'}`}>
+            {t.kind === 'success' ? <CheckCircle2 className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" /> : t.kind === 'error' ? <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" /> : <Info className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />}
             <span className="leading-snug">{t.text}</span>
             <button className="ml-auto text-slate-400 hover:text-slate-700" onClick={() => setItems((p) => p.filter((x) => x.id !== t.id))}><X className="w-4 h-4" /></button>
           </div>
@@ -56,7 +56,7 @@ export function PageHeader({ title, subtitle, actions, icon }: { title: string; 
 export function Spinner({ label = 'Loading…' }: { label?: string }) { return <div className="flex items-center justify-center gap-2 py-12 text-slate-500 text-sm"><Loader2 className="w-5 h-5 animate-spin text-gov-700" />{label}</div>; }
 export function EmptyState({ title, text, icon }: { title: string; text?: string; icon?: ReactNode }) { return <div className="flex flex-col items-center justify-center text-center py-12 px-4"><div className="w-12 h-12 rounded-full bg-orange-100 text-slate-400 flex items-center justify-center mb-3">{icon || <Inbox className="w-6 h-6" />}</div><div className="font-semibold text-slate-700">{title}</div>{text && <div className="text-sm text-slate-500 mt-1 max-w-md">{text}</div>}</div>; }
 export function Alert({ kind = 'info', children, className = '' }: { kind?: 'info' | 'warn' | 'success' | 'error'; children: ReactNode; className?: string }) {
-  const styles = { info: 'bg-sky-50 border-sky-200 text-sky-900', warn: 'bg-amber-50 border-amber-200 text-amber-900', success: 'bg-emerald-50 border-emerald-200 text-emerald-900', error: 'bg-red-50 border-red-200 text-red-900' };
+  const styles = { info: 'bg-sky-50 border-sky-200 text-sky-900', warn: 'bg-amber-50 border-amber-200 text-amber-900', success: 'bg-orange-100 border-orange-300 text-orange-900', error: 'bg-red-50 border-red-200 text-red-900' };
   const Icon = kind === 'warn' || kind === 'error' ? AlertTriangle : kind === 'success' ? CheckCircle2 : Info;
   return <div className={`flex gap-2 text-xs sm:text-sm border rounded-lg px-3 py-2.5 ${styles[kind]} ${className}`}><Icon className="w-4 h-4 shrink-0 mt-0.5" /><div className="leading-relaxed">{children}</div></div>;
 }
@@ -65,13 +65,13 @@ export function Alert({ kind = 'info', children, className = '' }: { kind?: 'inf
 const statusStyles: Record<string, string> = {
   'Draft': 'bg-slate-100 text-slate-700 border-slate-200', 'Plan Pending': 'bg-amber-50 text-amber-800 border-amber-200', 'Plan Approved': 'bg-blue-50 text-blue-800 border-blue-200',
   'Technical Approved': 'bg-cyan-50 text-cyan-800 border-cyan-200', 'Administrative Approval Pending': 'bg-amber-50 text-amber-800 border-amber-200', 'Work Ongoing': 'bg-indigo-50 text-indigo-800 border-indigo-200',
-  'Work Completed': 'bg-teal-50 text-teal-800 border-teal-200', 'Inspection Pending': 'bg-orange-50 text-orange-800 border-orange-200', 'Inspection Completed': 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  'Final Bill Submitted': 'bg-violet-50 text-violet-800 border-violet-200', 'Payment Processed': 'bg-green-100 text-green-900 border-green-300', 'Abandoned': 'bg-red-50 text-red-700 border-red-200',
+  'Work Completed': 'bg-amber-50 text-amber-800 border-amber-200', 'Inspection Pending': 'bg-orange-50 text-orange-800 border-orange-200', 'Inspection Completed': 'bg-orange-100 text-orange-800 border-orange-300',
+  'Final Bill Submitted': 'bg-violet-50 text-violet-800 border-violet-200', 'Payment Processed': 'bg-orange-100 text-orange-900 border-orange-300', 'Abandoned': 'bg-red-50 text-red-700 border-red-200',
   'Pending Assignment': 'bg-amber-50 text-amber-800 border-amber-200', 'Pending': 'bg-amber-50 text-amber-800 border-amber-200', 'Accepted': 'bg-sky-50 text-sky-800 border-sky-200', 'In Progress': 'bg-indigo-50 text-indigo-800 border-indigo-200',
-  'Completed': 'bg-violet-50 text-violet-800 border-violet-200', 'Returned': 'bg-orange-50 text-orange-800 border-orange-200', 'Approved': 'bg-emerald-50 text-emerald-800 border-emerald-200', 'Rejected': 'bg-red-50 text-red-700 border-red-200',
-  'Submitted to Sub-Division': 'bg-amber-50 text-amber-800 border-amber-200', 'Verified by Sub-Division': 'bg-sky-50 text-sky-800 border-sky-200', 'Recommended by Block': 'bg-indigo-50 text-indigo-800 border-indigo-200', 'Approved by District': 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  'Verified': 'bg-emerald-50 text-emerald-800 border-emerald-200', 'Pending Verification': 'bg-amber-50 text-amber-800 border-amber-200', 'Issued': 'bg-emerald-50 text-emerald-800 border-emerald-200', 'Submitted': 'bg-violet-50 text-violet-800 border-violet-200', 'Processed': 'bg-green-100 text-green-900 border-green-300',
-  'Satisfactory': 'bg-emerald-50 text-emerald-800 border-emerald-200', 'Unsatisfactory': 'bg-red-50 text-red-700 border-red-200', 'Discrepancy found': 'bg-red-50 text-red-700 border-red-200',
+  'Completed': 'bg-violet-50 text-violet-800 border-violet-200', 'Returned': 'bg-orange-50 text-orange-800 border-orange-200', 'Approved': 'bg-orange-100 text-orange-800 border-orange-300', 'Rejected': 'bg-red-50 text-red-700 border-red-200',
+  'Submitted to Sub-Division': 'bg-amber-50 text-amber-800 border-amber-200', 'Verified by Sub-Division': 'bg-sky-50 text-sky-800 border-sky-200', 'Recommended by Block': 'bg-indigo-50 text-indigo-800 border-indigo-200', 'Approved by District': 'bg-orange-100 text-orange-800 border-orange-300',
+  'Verified': 'bg-orange-100 text-orange-800 border-orange-300', 'Pending Verification': 'bg-amber-50 text-amber-800 border-amber-200', 'Issued': 'bg-orange-100 text-orange-800 border-orange-300', 'Submitted': 'bg-violet-50 text-violet-800 border-violet-200', 'Processed': 'bg-orange-100 text-orange-900 border-orange-300',
+  'Satisfactory': 'bg-orange-100 text-orange-800 border-orange-300', 'Unsatisfactory': 'bg-red-50 text-red-700 border-red-200', 'Discrepancy found': 'bg-red-50 text-red-700 border-red-200',
 };
 export function StatusBadge({ status, className = '' }: { status?: string | null; className?: string }) {
   if (!status) return <span className="text-slate-400">—</span>;

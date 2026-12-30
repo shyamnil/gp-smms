@@ -7,7 +7,7 @@ import { isInspector } from '../lib/roles';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, PieChart, Pie, Cell, Legend } from 'recharts';
 import { ClipboardList, HardHat, CheckCircle2, IndianRupee, Wallet, Camera, ShieldCheck, Wrench, FileSignature, Hourglass, TrendingDown, CircleDollarSign, ArrowRight, RefreshCw, MapPin, Clock } from 'lucide-react';
 
-const COLORS = ['#14532d', '#ea580c', '#2563eb', '#0d9488', '#7c3aed', '#d97706', '#64748b', '#be123c', '#0891b2', '#4d7c0f'];
+const COLORS = ['#c2410c', '#ea580c', '#2563eb', '#d97706', '#7c3aed', '#d97706', '#64748b', '#be123c', '#0891b2', '#f59e0b'];
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -71,8 +71,8 @@ function AdminDashboard() {
   const kpis = [
     { label: 'Approved activities', value: k.total_approved_activities, icon: ClipboardList, tone: 'bg-gov-50 text-gov-800', sub: 'After plan approval' },
     { label: 'Work ongoing', value: k.total_ongoing_activities, icon: HardHat, tone: 'bg-indigo-50 text-indigo-700', sub: 'Work Order issued' },
-    { label: 'Completed works', value: k.total_completed_activities, icon: CheckCircle2, tone: 'bg-teal-50 text-teal-700', sub: 'Physically completed' },
-    { label: 'Funds received', value: shortMoney(k.fund_received), icon: IndianRupee, tone: 'bg-emerald-50 text-emerald-700', sub: 'Receipts in selected FY' },
+    { label: 'Completed works', value: k.total_completed_activities, icon: CheckCircle2, tone: 'bg-amber-50 text-amber-700', sub: 'Physically completed' },
+    { label: 'Funds received', value: shortMoney(k.fund_received), icon: IndianRupee, tone: 'bg-orange-100 text-orange-700', sub: 'Receipts in selected FY' },
     { label: 'Total expenditure', value: shortMoney(k.total_expenditure), icon: TrendingDown, tone: 'bg-orange-50 text-orange-700', sub: 'Payments & expenses' },
     { label: 'Remaining balance', value: shortMoney(k.remaining_balance), icon: Wallet, tone: 'bg-sky-50 text-sky-700', sub: 'Receipts + allocations − expenditure' },
     { label: 'Geo-tagging pending', value: k.geo_tagging_pending, icon: Camera, tone: 'bg-amber-50 text-amber-700', sub: 'Ongoing works needing photos' },
@@ -113,7 +113,7 @@ function AdminDashboard() {
                     <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                     <Tooltip formatter={(v: any, n: any) => [`₹${v} Lakh`, n === 'receipts_l' ? 'Receipts' : 'Expenditure']} contentStyle={{ borderRadius: 10, fontSize: 12, borderColor: '#e2e8f0' }} />
                     <Legend wrapperStyle={{ fontSize: 11 }} formatter={(v) => (v === 'receipts_l' ? 'Receipts' : 'Expenditure')} />
-                    <Bar dataKey="receipts_l" fill="#14532d" radius={[6, 6, 0, 0]} maxBarSize={44} />
+                    <Bar dataKey="receipts_l" fill="#c2410c" radius={[6, 6, 0, 0]} maxBarSize={44} />
                     <Bar dataKey="expenditure_l" fill="#ea580c" radius={[6, 6, 0, 0]} maxBarSize={44} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -145,7 +145,7 @@ function AdminDashboard() {
                     <XAxis type="number" tick={{ fontSize: 10.5, fill: '#64748b' }} axisLine={false} tickLine={false} />
                     <YAxis type="category" dataKey="short" width={56} tick={{ fontSize: 11, fill: '#475569' }} axisLine={false} tickLine={false} />
                     <Tooltip formatter={(v: any, n: any) => [`₹${v} Lakh`, n === 'received_l' ? 'Received' : 'Expenditure']} contentStyle={{ borderRadius: 10, fontSize: 12 }} />
-                    <Bar dataKey="received_l" fill="#186242" radius={[0, 5, 5, 0]} maxBarSize={16} />
+                    <Bar dataKey="received_l" fill="#ea580c" radius={[0, 5, 5, 0]} maxBarSize={16} />
                     <Bar dataKey="expenditure_l" fill="#f59e0b" radius={[0, 5, 5, 0]} maxBarSize={16} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -161,8 +161,8 @@ function AdminDashboard() {
                     <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                     <Tooltip contentStyle={{ borderRadius: 10, fontSize: 12 }} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Bar dataKey="approved" name="Approved" fill="#14532d" radius={[5, 5, 0, 0]} maxBarSize={34} />
-                    <Bar dataKey="completed" name="Completed" fill="#0d9488" radius={[5, 5, 0, 0]} maxBarSize={34} />
+                    <Bar dataKey="approved" name="Approved" fill="#c2410c" radius={[5, 5, 0, 0]} maxBarSize={34} />
+                    <Bar dataKey="completed" name="Completed" fill="#d97706" radius={[5, 5, 0, 0]} maxBarSize={34} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -180,7 +180,7 @@ function AdminDashboard() {
               <Card className="p-4">
                 <h2 className="font-bold text-slate-900 text-sm mb-3">Geo-tagging coverage</h2>
                 <div className="grid grid-cols-3 gap-2">{(charts.geotagging?.stages || []).map((s: any, i: number) => (
-                  <div key={s.name} className={`rounded-xl p-3 border ${i === 0 ? 'bg-amber-50 border-amber-200' : i === 1 ? 'bg-sky-50 border-sky-200' : 'bg-emerald-50 border-emerald-200'}`}><div className="text-[11px] font-semibold text-slate-600">{s.name}</div><div className="text-2xl font-bold text-slate-900 mt-1">{s.value}</div><div className="text-[10.5px] text-slate-500">of {charts.geotagging?.total || 0} works</div></div>
+                  <div key={s.name} className={`rounded-xl p-3 border ${i === 0 ? 'bg-amber-50 border-amber-200' : i === 1 ? 'bg-sky-50 border-sky-200' : 'bg-orange-100 border-orange-300'}`}><div className="text-[11px] font-semibold text-slate-600">{s.name}</div><div className="text-2xl font-bold text-slate-900 mt-1">{s.value}</div><div className="text-[10.5px] text-slate-500">of {charts.geotagging?.total || 0} works</div></div>
                 ))}</div>
                 <div className="mt-3 flex items-center justify-between text-xs"><span className="text-slate-600">Fully completed (all stages)</span><span className="font-bold text-gov-900">{charts.geotagging?.fully_completed || 0}</span></div>
                 <div className="mt-1.5 h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-gov-700 rounded-full" style={{ width: `${charts.geotagging?.total ? Math.round(((charts.geotagging?.fully_completed || 0) / charts.geotagging.total) * 100) : 0}%` }} /></div>

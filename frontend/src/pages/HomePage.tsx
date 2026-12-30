@@ -225,7 +225,7 @@ function LeaderCard({ person, accent }: { person: any; accent: 'amber' | 'green'
         <img src={person.photo} alt={person.name} className="w-full h-44 sm:h-56 object-cover object-top" />
       </div>
       <div className="pt-3 px-1 pb-1">
-        <div className={`text-[10px] font-bold uppercase tracking-[0.14em] ${accent === 'amber' ? 'text-amber-300' : 'text-emerald-300'}`}>{accent === 'amber' ? "Hon'ble Chief Minister" : 'Hon\'ble Minister-in-Charge'}</div>
+        <div className={`text-[10px] font-bold uppercase tracking-[0.14em] ${accent === 'amber' ? 'text-amber-300' : 'text-orange-200'}`}>{accent === 'amber' ? "Hon'ble Chief Minister" : 'Hon\'ble Minister-in-Charge'}</div>
         <div className="font-display font-bold text-white text-[15px] sm:text-lg leading-tight mt-1">{person.name}</div>
         <div className="text-[11px] text-gov-100/80 mt-1 leading-snug">{accent === 'amber' ? 'Government of West Bengal' : 'Panchayats and Rural Development Department'}</div>
       </div>
