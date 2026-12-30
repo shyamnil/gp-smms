@@ -52,7 +52,6 @@ export default function ReportsPage() {
             <Button className="w-full !py-2.5" loading={busy} onClick={download}><Download className="w-4 h-4" /> Generate & download PDF</Button>
           </div>
           <div className="mt-5 rounded-xl bg-gov-50 border border-gov-100 p-4 text-[12px] text-gov-900 leading-relaxed"><div className="font-bold flex items-center gap-1.5 mb-1"><ShieldCheck className="w-4 h-4" /> Every report is verifiable</div>Each PDF carries a unique verification ID and a QR code that opens the public verification page. Generated reports are registered for public transparency. Use the Citizen Portal to test verification of any downloaded report.</div>
-          <div className="mt-3 rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900"><strong>Development / test environment:</strong> reports use sample data and are not official Government of West Bengal records.</div>
         </Card>
         <Card className="overflow-hidden">
           <div className="px-4 py-3 border-b border-orange-100 flex items-center justify-between"><h2 className="font-bold text-slate-900 text-sm">Report register <span className="text-slate-400 font-normal">({pubs.length})</span></h2><span className="text-[11px] text-slate-500">Latest 300 reports</span></div>

@@ -59,7 +59,7 @@
   <td><div class="line"></div>Approved by Competent Authority</td>
 </tr></table>
 <table class="verify"><tr>
-  <td style="width:75%">Verification ID: <strong>{{ $verificationId }}</strong><br>Verify at: {{ $verifyUrl }}<br><span class="test">TEST DATA – NOT A GOVERNMENT RECORD</span></td>
+  <td style="width:75%">Verification ID: <strong>{{ $verificationId }}</strong><br>Verify at: {{ $verifyUrl }}</td>
   <td style="text-align:right"><img src="{{ $qr }}" alt="QR"><br>Scan to verify</td>
 </tr></table>
 <script type="text/php">

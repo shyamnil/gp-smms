@@ -124,7 +124,4 @@ export function Tabs({ tabs, active, onChange, className = '' }: { tabs: { key: 
 export function KeyValue({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   return <div className={className}><div className="text-[11px] uppercase tracking-wide font-semibold text-slate-500">{label}</div><div className="text-sm text-slate-800 mt-0.5 break-words">{children}</div></div>;
 }
-export function NoticeBanner() {
-  return <div className="flex items-start gap-2 text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"><AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" /><span><strong>Development / test environment:</strong> all records shown are dummy data for testing. They are not official Government of West Bengal records.</span></div>;
-}
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) { return <div className="flex items-center justify-between gap-2 mb-3"><h2 className="text-base font-bold text-slate-900">{children}</h2>{right}</div>; }

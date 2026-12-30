@@ -58,7 +58,6 @@
   <td><div class="line"></div>Prepared by (GP Secretary / Accountant)</td>
   <td><div class="line"></div>Pradhan, {{ $gp->name }} Gram Panchayat</td>
 </tr></table>
-<div style="text-align:center"><span class="test">TEST DATA – NOT A GOVERNMENT RECORD</span></div>
 <script type="text/php">
 if (isset($pdf)) { $font = $fontMetrics->getFont("DejaVu Sans", "normal"); $pdf->page_text(268, $pdf->get_height() - 28, "Page {PAGE_NUM} of {PAGE_COUNT}", $font, 7.5, [100,116,139]); }
 </script>

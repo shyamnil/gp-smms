@@ -57,7 +57,6 @@ export function PublicFooter() {
             <div><div className="font-display font-bold text-white text-xl">GP-SMMS</div><div className="text-xs text-gov-200">Gram Panchayat Scheme Management System</div></div>
           </div>
           <p className="text-sm text-gov-200/90 mt-4 max-w-xl leading-relaxed">A digital platform of the Panchayats and Rural Development Department, Government of West Bengal, for transparent Gram Panchayat planning, implementation, geo-tagged monitoring, inspection and public accountability.</p>
-          <p className="text-[11px] text-amber-200/90 bg-amber-400/10 border border-amber-300/20 rounded-lg px-3 py-2 mt-4 inline-block">Development / test environment: data shown is dummy data, not an official government record.</p>
         </div>
         <div>
           <div className="font-semibold text-white text-sm mb-3">Quick Links</div>

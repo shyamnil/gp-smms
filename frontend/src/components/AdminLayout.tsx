@@ -81,7 +81,6 @@ export default function AdminLayout() {
             </div>
           );
         })}
-        {!mini && <div className="mx-2 mt-4 rounded-xl bg-white/5 border border-white/10 p-3"><div className="text-[10px] font-bold uppercase tracking-wide text-amber-300">Test environment</div><p className="text-[11px] text-gov-100/70 mt-1 leading-relaxed">All records and accounts are dummy development data. Not official government records.</p></div>}
       </div>
       <div className={`px-3 py-3 border-t border-white/10 text-[10px] text-gov-200/50 ${mini ? 'text-center' : ''}`}>{mini ? 'v1.0' : 'GP-SMMS v1.0.0 · PRD Dept.'}</div>
     </div>
@@ -164,7 +163,7 @@ export default function AdminLayout() {
         <footer className="no-print border-t border-orange-200 bg-orange-100 px-4 py-4 mt-4">
           <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
             <span>© 2026 Panchayats and Rural Development Department, Government of West Bengal · GP-SMMS v1.0.0</span>
-            <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"><span className="inline-flex items-center gap-1"><Phone className="w-3 h-3" /> Helpdesk: 033-2335-3334</span><span className="inline-flex items-center gap-1"><Mail className="w-3 h-3" /> micprd2022@gmail.com</span><span className="text-amber-700 font-semibold">Test data only</span></span>
+            <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"><span className="inline-flex items-center gap-1"><Phone className="w-3 h-3" /> Helpdesk: 033-2335-3334</span><span className="inline-flex items-center gap-1"><Mail className="w-3 h-3" /> micprd2022@gmail.com</span></span>
           </div>
         </footer>
       </div>

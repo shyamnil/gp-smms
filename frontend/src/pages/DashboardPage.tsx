@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, money, shortMoney, fmtDate } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
-import { Card, PageHeader, Select, Spinner, StatusBadge, EmptyState, Alert, Button, NoticeBanner } from '../components/ui';
+import { Card, PageHeader, Select, Spinner, StatusBadge, EmptyState, Alert, Button } from '../components/ui';
 import { isInspector } from '../lib/roles';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, PieChart, Pie, Cell, Legend } from 'recharts';
 import { ClipboardList, HardHat, CheckCircle2, IndianRupee, Wallet, Camera, ShieldCheck, Wrench, FileSignature, Hourglass, TrendingDown, CircleDollarSign, ArrowRight, RefreshCw, MapPin, Clock } from 'lucide-react';
@@ -26,7 +26,6 @@ function InspectorDashboard() {
   return (
     <div>
       <PageHeader title={`Inspection Dashboard`} subtitle={`${user?.office_name} · Assigned inspection work`} icon={<ShieldCheck className="w-5 h-5" />} actions={<Button variant="outline" size="sm" onClick={load}><RefreshCw className="w-3.5 h-3.5" /> Refresh</Button>} />
-      <NoticeBanner />
       {error && <Alert kind="error" className="mt-4">{error}</Alert>}
       {loading ? <Spinner /> : (
         <>
@@ -87,7 +86,6 @@ function AdminDashboard() {
     <div>
       <PageHeader title={`Welcome, ${user?.name?.split(' ').slice(-2).join(' ') || 'Officer'}`} subtitle={`${data?.scope?.label || user?.office_name} · Management dashboard for planning, implementation, inspection and finance`} icon={<ClipboardList className="w-5 h-5" />}
         actions={<div className="flex items-center gap-2"><span className="text-xs font-semibold text-slate-500">Financial year</span><Select value={fyId} onChange={(e) => setFyId(Number(e.target.value) || '')} className="!w-auto">{options?.financial_years.map((f: any) => <option key={f.id} value={f.id}>{f.name}{f.is_active ? ' (current)' : ''}</option>)}</Select><Button size="sm" variant="outline" onClick={() => { if (fyId !== '') { setLoading(true); api.get(`/dashboard?financial_year_id=${fyId}`).then(setData).catch((e) => setError(e.message)).finally(() => setLoading(false)); } }}><RefreshCw className="w-3.5 h-3.5" /></Button></div>} />
-      <NoticeBanner />
       {error && <Alert kind="error" className="mt-4">{error}</Alert>}
       {loading && !data ? <Spinner /> : (
         <>

@@ -117,7 +117,6 @@
   <td><div class="line"></div>Pradhan, {{ $gp->name }} GP</td>
   <td><div class="line"></div>BDO / Block Recommendation</td>
 </tr></table>
-<div style="text-align:center"><span class="test">SYSTEM TEMPLATE · TEST DATA</span></div>
 <script type="text/php">
 if (isset($pdf)) { $font = $fontMetrics->getFont("DejaVu Sans", "normal"); $pdf->page_text(268, $pdf->get_height() - 24, "Page {PAGE_NUM} of {PAGE_COUNT}", $font, 7.5, [75,85,99]); }
 </script>
