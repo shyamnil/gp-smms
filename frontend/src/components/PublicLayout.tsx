@@ -29,7 +29,7 @@ export function PublicHeader() {
             <NavLink to="/portal" className={linkCls}>Citizen Portal</NavLink>
             <a href="/portal#reports" className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-gov-900 hover:bg-orange-100/60">Public Reports</a>
             <a href="https://wb.gov.in/" target="_blank" rel="noreferrer" className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-gov-900 hover:bg-orange-100/60 inline-flex items-center gap-1">WB Portal <ExternalLink className="w-3 h-3" /></a>
-            <Link to="/login" className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gov-800 text-white text-sm font-semibold hover:bg-gov-700 shadow-sm"><LogIn className="w-4 h-4" />Officer Login</Link>
+            <Link to="/login" className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gov-800 text-white text-sm font-semibold hover:bg-gov-700 shadow-sm"><LogIn className="w-4 h-4" />Officer and Official Login</Link>
           </nav>
           <button className="md:hidden ml-auto p-2 rounded-lg text-slate-700 hover:bg-orange-100" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">{open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}</button>
         </div>
@@ -38,7 +38,7 @@ export function PublicHeader() {
             <NavLink to="/" end className={linkCls + ' block'}>Home</NavLink>
             <NavLink to="/portal" className={linkCls + ' block'}>Citizen Portal</NavLink>
             <a href="https://wb.gov.in/" target="_blank" rel="noreferrer" className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-600">Government of West Bengal ↗</a>
-            <Link to="/login" className="mt-2 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-gov-800 text-white text-sm font-semibold"><LogIn className="w-4 h-4" />Officer Login</Link>
+            <Link to="/login" className="mt-2 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-gov-800 text-white text-sm font-semibold"><LogIn className="w-4 h-4" />Officer and Official Login</Link>
           </div>
         )}
       </header>
@@ -64,7 +64,7 @@ export function PublicFooter() {
             <li><Link to="/" className="hover:text-white">Home</Link></li>
             <li><Link to="/portal" className="hover:text-white">Citizen Portal</Link></li>
             <li><Link to="/portal#reports" className="hover:text-white">Public Reports</Link></li>
-            <li><Link to="/login" className="hover:text-white">Officer Login</Link></li>
+            <li><Link to="/login" className="hover:text-white">Officer and Official Login</Link></li>
             <li><a href="https://prd.wb.gov.in/" target="_blank" rel="noreferrer" className="hover:text-white">PRD Department ↗</a></li>
             <li><a href="https://cmo.wb.gov.in/" target="_blank" rel="noreferrer" className="hover:text-white">Chief Minister's Office ↗</a></li>
           </ul>

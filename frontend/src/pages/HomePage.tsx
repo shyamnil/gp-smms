@@ -35,7 +35,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-3 mt-7">
               <Link to="/portal" className="inline-flex items-center gap-2 bg-amber-400 text-gov-950 font-bold px-5 py-3 rounded-xl hover:bg-amber-300 transition shadow-lg shadow-black/10 text-sm sm:text-base">Explore Citizen Portal <ArrowRight className="w-4 h-4" /></Link>
-              <Link to="/login" className="inline-flex items-center gap-2 bg-white/10 border border-white/25 text-white font-semibold px-5 py-3 rounded-xl hover:bg-white/20 transition text-sm sm:text-base"><ShieldCheck className="w-4 h-4" />Officer Login</Link>
+              <Link to="/login" className="inline-flex items-center gap-2 bg-white/10 border border-white/25 text-white font-semibold px-5 py-3 rounded-xl hover:bg-white/20 transition text-sm sm:text-base"><ShieldCheck className="w-4 h-4" />Officer and Official Login</Link>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-7 text-[11px] sm:text-xs text-gov-100/80">
               <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-amber-300" />No login needed for citizens</span>

@@ -43,7 +43,7 @@ export default function LoginPage() {
         <div className="w-full max-w-lg">
           <div className="lg:hidden flex items-center gap-3 mb-6"><img src="/images/wb-emblem.png" alt="Emblem" className="h-12 w-auto" /><div><div className="font-display font-bold text-gov-900 text-xl">GP-SMMS</div><div className="text-[11px] text-slate-500">Government of West Bengal</div></div></div>
           <div className="card p-6 sm:p-7 shadow-lift">
-            <h2 className="text-2xl font-bold text-slate-900">Officer sign in</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Officer and Official sign in</h2>
             <p className="text-sm text-slate-500 mt-1">Use the email or employee code given by your administrator.</p>
             {error && <Alert kind="error" className="mt-4">{error}</Alert>}
             <form onSubmit={submit} className="space-y-4 mt-5">
