@@ -73,7 +73,7 @@ export default function PublicPortalPage() {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-orange-50 min-h-screen">
       <section className="hero-pattern text-white">
         <div className="max-w-7xl mx-auto px-4 py-9 sm:py-11">
           <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-200"><Search className="w-4 h-4" /> Citizen Transparency Portal</div>
@@ -105,7 +105,7 @@ export default function PublicPortalPage() {
             <MiniStat icon={<IndianRupee className="w-4 h-4" />} label="Approved work value" value={shortMoney(summary.stats.approved_value)} />
             <MiniStat icon={<Landmark className="w-4 h-4" />} label="Population" value={Number(summary.stats.population).toLocaleString('en-IN')} />
           </div>
-          <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3">
+          <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-orange-50 border border-orange-200 rounded-xl px-4 py-3">
             <div className="text-xs text-slate-600 flex items-center gap-2"><FileText className="w-4 h-4 text-saffron-700 shrink-0" /><span><strong>Download official PDF report:</strong> choose a report and download it with a verification ID and QR code.</span></div>
             <div className="flex flex-wrap gap-2 items-center">
               <Select value={reportType} onChange={(e) => setReportType(e.target.value)} className="!w-auto min-w-[190px] !py-1.5 text-xs">{meta?.report_types.map((r: any) => <option key={r.key} value={r.key}>{r.title}</option>)}</Select>
@@ -116,7 +116,7 @@ export default function PublicPortalPage() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 py-6">
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="bg-orange-50 border border-orange-200 rounded-xl overflow-hidden">
           <div className="flex flex-wrap gap-1 border-b border-slate-200 px-2">
             {TABS.map((t) => (
               <button key={t.key} onClick={() => { setTab(t.key); setSearch(''); }} className={`px-3.5 py-3 text-[13px] font-semibold border-b-2 whitespace-nowrap transition ${tab === t.key ? 'border-gov-700 text-gov-800' : 'border-transparent text-slate-500 hover:text-slate-800'}`}>{t.label}</button>
@@ -175,7 +175,7 @@ function PortalContent({ tab, data, fy, fyId, download, meta, reportType, setRep
             </table>
           </div>
         )}
-        <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => download(tab === 'activities' ? 'annual_plan' : 'action_plan')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-gov-800 border border-gov-200 bg-gov-50 px-3 py-2 rounded-lg hover:bg-gov-100"><Download className="w-3.5 h-3.5" /> Download {tab === 'activities' ? 'Annual Plan' : 'Action Plan'} PDF</button><button onClick={() => download('sansad_wise')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 border border-slate-200 px-3 py-2 rounded-lg hover:bg-slate-50"><Download className="w-3.5 h-3.5" /> Sansad-wise PDF</button></div>
+        <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => download(tab === 'activities' ? 'annual_plan' : 'action_plan')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-gov-800 border border-gov-200 bg-gov-50 px-3 py-2 rounded-lg hover:bg-gov-100"><Download className="w-3.5 h-3.5" /> Download {tab === 'activities' ? 'Annual Plan' : 'Action Plan'} PDF</button><button onClick={() => download('sansad_wise')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 border border-slate-200 px-3 py-2 rounded-lg hover:bg-orange-100/60"><Download className="w-3.5 h-3.5" /> Sansad-wise PDF</button></div>
       </div>
     );
   }
@@ -190,7 +190,7 @@ function PortalContent({ tab, data, fy, fyId, download, meta, reportType, setRep
             const stages = ['Before', 'Ongoing', 'Completed'];
             return (
               <div key={a.id} className="rounded-xl border border-slate-200 overflow-hidden">
-                <div className="bg-slate-50 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100">
+                <div className="bg-orange-100/60 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-orange-200">
                   <div><div className="font-semibold text-slate-900 text-sm">{a.name}</div><div className="text-[11px] text-slate-500 mt-0.5"><span className="font-mono text-gov-800">{a.activity_code}</span> · {a.fund_name} · WO {a.work_order_number || '—'} · {money(a.estimated_amount)}</div></div>
                   <StatusBadge status={a.status} />
                 </div>
@@ -205,7 +205,7 @@ function PortalContent({ tab, data, fy, fyId, download, meta, reportType, setRep
                             <div className="grid grid-cols-2 gap-1.5">{(pr.images || []).map((img: any) => <a key={img.id} href={img.url} target="_blank" rel="noreferrer" className="block rounded-lg overflow-hidden border border-slate-200 group"><img src={img.url} alt={`${a.name} – ${st}`} loading="lazy" className="w-full h-28 object-cover group-hover:scale-[1.03] transition" /></a>)}</div>
                             <div className="text-[11px] text-slate-500 mt-2 leading-relaxed"><div className="flex items-center gap-1"><MapPin className="w-3 h-3" /> {Number(pr.verified_latitude).toFixed(5)}, {Number(pr.verified_longitude).toFixed(5)} · GPS ±{Number(pr.gps_accuracy || 0).toFixed(0)} m</div><div className="flex items-center gap-1 mt-0.5"><Clock className="w-3 h-3" /> Captured {fmtDate(pr.captured_at)} · {new Date(pr.captured_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</div></div>
                           </div>
-                        ) : <div className="mt-3 rounded-lg border border-dashed border-slate-200 bg-slate-50 h-28 flex flex-col items-center justify-center text-slate-400 text-xs gap-1"><ImageIcon className="w-5 h-5" />No published photograph</div>}
+                        ) : <div className="mt-3 rounded-lg border border-dashed border-slate-200 bg-orange-100/60 h-28 flex flex-col items-center justify-center text-slate-400 text-xs gap-1"><ImageIcon className="w-5 h-5" />No published photograph</div>}
                       </div>
                     );
                   })}
@@ -271,7 +271,7 @@ function PortalContent({ tab, data, fy, fyId, download, meta, reportType, setRep
           <div><h3 className="font-bold text-slate-900 text-sm mb-2">Fund-wise summary</h3><div className="table-wrap"><table className="table-base"><THead cols={['Fund', '>Budget', '>Receipts', '>Expenditure']} /><tbody>{data.funds.map((f: any) => <tr key={f.code}><td><div className="font-semibold text-[13px]">{f.fund}</div><div className="text-[11px] text-slate-500">{f.type}</div></td><td className="text-right whitespace-nowrap">{money(f.budget)}</td><td className="text-right whitespace-nowrap">{money(f.receipts)}</td><td className="text-right whitespace-nowrap">{money(f.expenditure)}</td></tr>)}</tbody></table></div></div>
           <div><h3 className="font-bold text-slate-900 text-sm mb-2">Budget entries (sanctions)</h3><div className="table-wrap"><table className="table-base"><THead cols={['Fund', 'Sanction No. / Date', '>Budget amount']} /><tbody>{data.budgets.map((b: any) => <tr key={b.id}><td className="text-[13px]">{b.fund_name}<div className="text-[11px] text-slate-500">{b.fy_name}</div></td><td className="text-[12px]"><div className="font-mono text-[11px]">{b.sanction_number}</div><div className="text-[11px] text-slate-500">{fmtDate(b.sanction_date)}</div></td><td className="text-right font-semibold whitespace-nowrap">{money(b.amount)}</td></tr>)}</tbody></table></div></div>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => download('fund_receipt')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-gov-800 border border-gov-200 bg-gov-50 px-3 py-2 rounded-lg hover:bg-gov-100"><Download className="w-3.5 h-3.5" /> Fund Receipt Report PDF</button><button onClick={() => download('financial_statement')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 border border-slate-200 px-3 py-2 rounded-lg hover:bg-slate-50"><Download className="w-3.5 h-3.5" /> Financial Statement PDF</button></div>
+        <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => download('fund_receipt')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-gov-800 border border-gov-200 bg-gov-50 px-3 py-2 rounded-lg hover:bg-gov-100"><Download className="w-3.5 h-3.5" /> Fund Receipt Report PDF</button><button onClick={() => download('financial_statement')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 border border-slate-200 px-3 py-2 rounded-lg hover:bg-orange-100/60"><Download className="w-3.5 h-3.5" /> Financial Statement PDF</button></div>
       </div>
     );
   }
@@ -286,7 +286,7 @@ function PortalContent({ tab, data, fy, fyId, download, meta, reportType, setRep
           <div><h3 className="font-bold text-slate-900 text-sm mb-2">Fund-wise financial position</h3><div className="table-wrap"><table className="table-base"><THead cols={['Fund', '>Receipts', '>Allocations', '>Expenditure', '>Balance']} /><tbody>{data.by_fund.map((f: any) => <tr key={f.fund}><td className="text-[13px] font-semibold">{f.fund}</td><td className="text-right whitespace-nowrap">{money(f.receipts)}</td><td className="text-right whitespace-nowrap">{money(f.allocations)}</td><td className="text-right whitespace-nowrap">{money(f.expenditure)}</td><td className="text-right whitespace-nowrap font-semibold text-gov-800">{money(f.balance)}</td></tr>)}</tbody></table></div></div>
           <div><h3 className="font-bold text-slate-900 text-sm mb-2">Payments made</h3><div className="table-wrap"><table className="table-base"><THead cols={['Work / Activity', 'Payment date', 'Reference', '>Amount']} /><tbody>{data.payments.length === 0 && <tr><td colSpan={4} className="text-center text-slate-500 py-6">No payments processed yet.</td></tr>}{data.payments.map((p: any) => <tr key={p.id}><td><div className="text-[13px] font-semibold">{p.activity_name}</div><div className="text-[11px] text-slate-500 font-mono">{p.activity_code} · {p.fund_name}</div></td><td className="text-[12px] whitespace-nowrap">{fmtDate(p.payment_date)}</td><td className="font-mono text-[11px]">{p.reference_number}</td><td className="text-right font-semibold whitespace-nowrap">{money(p.amount)}</td></tr>)}</tbody></table></div></div>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => download('financial_statement')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-gov-800 border border-gov-200 bg-gov-50 px-3 py-2 rounded-lg hover:bg-gov-100"><Download className="w-3.5 h-3.5" /> Financial Statement PDF</button><button onClick={() => download('expenditure')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 border border-slate-200 px-3 py-2 rounded-lg hover:bg-slate-50"><Download className="w-3.5 h-3.5" /> Expenditure Report PDF</button></div>
+        <div className="mt-4 flex flex-wrap gap-2"><button onClick={() => download('financial_statement')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-gov-800 border border-gov-200 bg-gov-50 px-3 py-2 rounded-lg hover:bg-gov-100"><Download className="w-3.5 h-3.5" /> Financial Statement PDF</button><button onClick={() => download('expenditure')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 border border-slate-200 px-3 py-2 rounded-lg hover:bg-orange-100/60"><Download className="w-3.5 h-3.5" /> Expenditure Report PDF</button></div>
       </div>
     );
   }
@@ -307,7 +307,7 @@ function PortalContent({ tab, data, fy, fyId, download, meta, reportType, setRep
         {data.data.length === 0 ? <EmptyState title="No approved inspection reports yet" text="Approved inspection reports will be published here for public scrutiny." /> : <div className="space-y-4">{data.data.map((i: any, idx: number) => (
           <div key={idx} className="rounded-xl border border-slate-200 p-4">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2"><div><div className="text-[11px] font-mono text-gov-800">{i.request_number} · {i.activity_code}</div><div className="font-semibold text-slate-900 text-sm mt-1">{i.activity_name}</div><div className="text-[11px] text-slate-500 mt-0.5">{i.inspection_type} inspection · Inspected on {fmtDate(i.inspection_date)}</div></div><span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0"><CheckCircle2 className="w-3.5 h-3.5" /> {i.result}</span></div>
-            <div className="grid md:grid-cols-2 gap-3 mt-3 text-[13px]"><div className="bg-slate-50 rounded-lg p-3"><div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Observations</div><div className="text-slate-700 mt-1 leading-relaxed">{i.observations || '—'}</div></div><div className="bg-slate-50 rounded-lg p-3"><div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Recommendation</div><div className="text-slate-700 mt-1 leading-relaxed">{i.recommendation || '—'}{i.remarks ? <span className="block text-slate-500 mt-1">{i.remarks}</span> : null}</div></div></div>
+            <div className="grid md:grid-cols-2 gap-3 mt-3 text-[13px]"><div className="bg-orange-100/60 rounded-lg p-3"><div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Observations</div><div className="text-slate-700 mt-1 leading-relaxed">{i.observations || '—'}</div></div><div className="bg-orange-100/60 rounded-lg p-3"><div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Recommendation</div><div className="text-slate-700 mt-1 leading-relaxed">{i.recommendation || '—'}{i.remarks ? <span className="block text-slate-500 mt-1">{i.remarks}</span> : null}</div></div></div>
           </div>
         ))}</div>}
       </div>
@@ -323,7 +323,7 @@ function PortalContent({ tab, data, fy, fyId, download, meta, reportType, setRep
           <div key={p.id} className="rounded-xl border border-slate-200 overflow-hidden">
             <div className="bg-gov-50 px-4 py-3 border-b border-gov-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><div className="font-mono text-[11px] text-gov-700">{p.plan_number}</div><div className="font-semibold text-gov-950 text-sm mt-0.5">{p.title}</div></div><div className="text-left sm:text-right"><StatusBadge status={p.status} /><div className="text-[11px] text-slate-500 mt-1">Approved {fmtDate(p.approval_date)} · {p.fy_name}</div></div></div>
             <div className="table-wrap !border-0 !rounded-none"><table className="table-base"><THead cols={['Type', 'Activity', 'Fund', '>Amount']} /><tbody>{p.items.map((it: any, ix: number) => <tr key={ix}><td><span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${it.item_type === 'Abandoned' ? 'bg-red-50 text-red-700' : 'bg-gov-50 text-gov-800'}`}>{it.item_type}</span></td><td><div className="font-semibold text-[13px]">{it.name || 'Abandoned activity'}</div><div className="text-[11px] text-slate-500 font-mono">{it.activity_code || ''} {it.remarks ? `· ${it.remarks}` : ''}</div></td><td className="text-[12px]">{it.fund_name || '—'}</td><td className="text-right font-semibold whitespace-nowrap">{money(it.amount)}</td></tr>)}</tbody></table></div>
-            <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-right text-sm font-bold text-gov-900">Total: {money(p.total)}</div>
+            <div className="px-4 py-2.5 bg-orange-100/60 border-t border-slate-100 text-right text-sm font-bold text-gov-900">Total: {money(p.total)}</div>
           </div>
         ))}<button onClick={() => download('supplementary_plan')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-gov-800 border border-gov-200 bg-gov-50 px-3 py-2 rounded-lg hover:bg-gov-100"><Download className="w-3.5 h-3.5" /> Supplementary Plan PDF</button></div>}
       </div>

@@ -69,7 +69,7 @@ export default function LoginPage() {
             <div className="flex items-center justify-between mb-2"><div className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Demo accounts (sample test data)</div><span className="text-[11px] text-slate-400">Password: Wb@123456</span></div>
             <div className="grid sm:grid-cols-2 gap-2">
               {DEMO.map((d) => (
-                <button key={d.email} type="button" onClick={() => useAccount(d.email)} className={`text-left rounded-xl border p-3 transition group ${loginId === d.email ? 'border-gov-500 bg-gov-50 ring-1 ring-gov-500/30' : 'border-slate-200 bg-white hover:border-gov-300 hover:bg-gov-50/40'}`}>
+                <button key={d.email} type="button" onClick={() => useAccount(d.email)} className={`text-left rounded-xl border p-3 transition group ${loginId === d.email ? 'border-orange-400 bg-orange-100 ring-1 ring-orange-400/30' : 'border-orange-200 bg-orange-50 hover:border-orange-300 hover:bg-orange-100'}`}>
                   <div className="text-[12.5px] font-bold text-slate-800 group-hover:text-gov-900">{d.role}</div>
                   <div className="text-[11px] text-slate-500 truncate mt-0.5">{d.email}</div>
                   <div className="text-[10.5px] text-slate-400 mt-0.5 leading-snug">{d.desc}</div>

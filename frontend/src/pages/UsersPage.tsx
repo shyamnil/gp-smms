@@ -177,7 +177,7 @@ export default function UsersPage() {
       {/* Temporary password modal */}
       <Modal open={temp.open} onClose={() => setTemp({ open: false })} title={temp.title || 'Temporary password'} size="sm" footer={<Button onClick={() => setTemp({ open: false })}>Close</Button>}>
         <Alert kind="warn" className="mb-3">This temporary password is shown only once. Share it securely with the user. They must change it after signing in.</Alert>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center"><div className="text-xs text-slate-500">{temp.name} · {temp.email}</div><div className="font-mono text-xl font-bold text-gov-900 mt-2 select-all">{temp.password}</div><Button size="sm" variant="outline" className="mt-3" onClick={() => copyPwd(temp.password || '')}><Copy className="w-3.5 h-3.5" /> Copy password</Button></div>
+        <div className="rounded-xl border border-slate-200 bg-orange-100/60 p-4 text-center"><div className="text-xs text-slate-500">{temp.name} · {temp.email}</div><div className="font-mono text-xl font-bold text-gov-900 mt-2 select-all">{temp.password}</div><Button size="sm" variant="outline" className="mt-3" onClick={() => copyPwd(temp.password || '')}><Copy className="w-3.5 h-3.5" /> Copy password</Button></div>
       </Modal>
 
       {/* Bulk modal */}

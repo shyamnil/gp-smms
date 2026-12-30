@@ -68,7 +68,7 @@ export default function ReportsPage() {
       </div>
       <Card className="p-5 mt-5">
         <h2 className="font-bold text-slate-900 text-sm mb-3">Available report types</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">{(types.length ? types : []).map((t: any) => <button key={t.key} onClick={() => setReportType(t.key)} className={`text-left rounded-xl border px-3.5 py-3 transition ${reportType === t.key ? 'border-gov-500 bg-gov-50 ring-1 ring-gov-500/20' : 'border-slate-200 hover:border-gov-300 hover:bg-slate-50'}`}><div className="text-[13px] font-semibold text-slate-800">{t.title}</div><div className="text-[10.5px] text-slate-400 font-mono mt-0.5">{t.key}</div></button>)}</div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">{(types.length ? types : []).map((t: any) => <button key={t.key} onClick={() => setReportType(t.key)} className={`text-left rounded-xl border px-3.5 py-3 transition ${reportType === t.key ? 'border-gov-500 bg-gov-50 ring-1 ring-gov-500/20' : 'border-slate-200 hover:border-gov-300 hover:bg-orange-100/60'}`}><div className="text-[13px] font-semibold text-slate-800">{t.title}</div><div className="text-[10.5px] text-slate-400 font-mono mt-0.5">{t.key}</div></button>)}</div>
       </Card>
     </div>
   );
