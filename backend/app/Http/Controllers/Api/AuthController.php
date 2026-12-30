@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
@@ -19,6 +21,12 @@ class AuthController extends Controller
             'device_name' => ['nullable', 'string', 'max:100'],
         ]);
 
+        $throttleKey = Str::lower($data['login']) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            return response()->json(['message' => "Too many sign-in attempts. Try again in {$seconds} seconds."], 429);
+        }
+
         $user = \App\Models\User::with('role')
             ->where('email', $data['login'])->orWhere('employee_code', $data['login'])->first();
 
@@ -29,6 +37,7 @@ class AuthController extends Controller
                 return response()->json(['message' => 'Your account is deactivated. Contact your administrator.'], 403);
             }
             $status = 'success';
+            RateLimiter::clear($throttleKey);
             $user->forceFill(['last_login_at' => now()])->save();
             $token = $user->createToken($data['device_name'] ?? 'gp-smms-web', ['*'], now()->addHours(12))->plainTextToken;
             DB::table('login_history')->insert(['user_id' => $user->id, 'email' => $user->email, 'ip_address' => $request->ip(), 'user_agent' => substr((string) $request->userAgent(), 0, 500), 'status' => 'success', 'logged_in_at' => now()]);
@@ -36,6 +45,7 @@ class AuthController extends Controller
             return response()->json(['token' => $token, 'user' => $this->userPayload($user)]);
         }
 
+        RateLimiter::hit($throttleKey, 60);
         DB::table('login_history')->insert(['user_id' => $user?->id, 'email' => $data['login'], 'ip_address' => $request->ip(), 'user_agent' => substr((string) $request->userAgent(), 0, 500), 'status' => 'failed', 'logged_in_at' => now()]);
         return response()->json(['message' => 'Invalid user ID or password.'], 422);
     }

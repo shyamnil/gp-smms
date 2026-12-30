@@ -12,6 +12,22 @@ Covers: Linux production deployment (Nginx + PHP-FPM + MySQL), Windows setup (de
 - TLS certificate (Let's Encrypt or departmental certificate) for the chosen domain, e.g. `gp-smms.example.gov.in`.
 - DNS pointing the domain to the server.
 
+## 1.1 Security checklist before go-live
+
+- Set `APP_ENV=production` and `APP_DEBUG=false` in `backend/.env`. Never show debug errors on the live site.
+- Use a strong, unique `APP_KEY` (`php artisan key:generate`). Do not reuse the local key.
+- Use HTTPS only. Redirect HTTP to HTTPS in Nginx and install a valid TLS certificate.
+- Set `SESSION_ENCRYPT=true`, `SESSION_SECURE_COOKIE=true`, `SESSION_HTTP_ONLY=true` and `SESSION_SAME_SITE=lax`.
+- Set `FRONTEND_URL` to your live HTTPS domain. CORS allows only that origin in production.
+- Use a dedicated MySQL user with a long random password. Do not use `root`.
+- Open only ports 22 (SSH), 80 and 443 in the server firewall. Restrict SSH access by key.
+- The API sends security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, CSP `frame-ancestors`, HSTS on HTTPS). Keep them enabled at Nginx too.
+- Login is limited to 5 failed attempts per user/IP per minute and 10 requests per minute per IP. Adjust only if needed.
+- Remove demo users and demo data. Change every default password before opening the site.
+- Keep `backend/.env`, database backups and uploaded documents outside the public web root. Back up the database and `storage/` daily.
+- Keep PHP, Composer packages, Node packages and the server OS updated with security patches.
+- Set `upload_max_filesize`, `post_max_size` and `client_max_body_size` to the same limit (20 MB) to avoid upload bypass.
+
 ## 2. Database
 
 ```bash
