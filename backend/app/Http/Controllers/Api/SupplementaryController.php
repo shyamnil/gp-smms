@@ -89,6 +89,7 @@ class SupplementaryController extends Controller
             'items.*.sansad_id' => ['nullable', 'integer', 'exists:sansads,id'],
             'items.*.scheme_category' => ['nullable', 'string', 'max:100'],
             'items.*.amount' => ['nullable', 'numeric', 'min:1'],
+            'items.*.remarks' => ['nullable', 'string', 'max:1000'],
             'items.*.description' => ['nullable', 'string', 'max:3000'],
             'items.*.location' => ['nullable', 'string', 'max:255'],
         ]);
@@ -137,7 +138,7 @@ class SupplementaryController extends Controller
         $data = $request->validate([
             'item_type' => ['required', 'in:Abandoned,New'], 'activity_id' => ['nullable', 'integer'],
             'name' => ['nullable', 'string', 'max:255'], 'fund_id' => ['nullable', 'integer', 'exists:funds,id'], 'sansad_id' => ['nullable', 'integer', 'exists:sansads,id'],
-            'scheme_category' => ['nullable', 'string', 'max:100'], 'amount' => ['nullable', 'numeric', 'min:1'], 'description' => ['nullable', 'string', 'max:3000'], 'location' => ['nullable', 'string', 'max:255'],
+            'scheme_category' => ['nullable', 'string', 'max:100'], 'amount' => ['nullable', 'numeric', 'min:1'], 'remarks' => ['nullable', 'string', 'max:1000'], 'description' => ['nullable', 'string', 'max:3000'], 'location' => ['nullable', 'string', 'max:255'],
         ]);
         if ($data['item_type'] === 'New') {
             foreach (['name', 'fund_id', 'sansad_id', 'amount'] as $req) if (empty($data[$req])) return response()->json(['message' => str_replace('_', ' ', ucfirst($req)) . ' is required for a new activity.'], 422);
@@ -205,11 +206,12 @@ class SupplementaryController extends Controller
             ->where('gram_panchayats.id', $plan->gp_id)->select('gram_panchayats.*', 'blocks.name as block_name', 'subdivisions.name as subdivision_name', 'districts.name as district_name')->first();
         $fy = DB::table('financial_years')->find($plan->financial_year_id);
         $items = DB::table('supplementary_items')->leftJoin('activities', 'activities.id', '=', 'supplementary_items.activity_id')->leftJoin('funds', 'funds.id', '=', 'activities.fund_id')->leftJoin('sansads', 'sansads.id', '=', 'activities.sansad_id')
-            ->where('supplementary_items.plan_id', $id)->select('supplementary_items.*', 'activities.activity_code', 'activities.name', 'activities.estimated_amount', 'funds.name as fund_name', 'sansads.number as sansad_number')->get();
+            ->where('supplementary_items.plan_id', $id)->select('supplementary_items.*', 'activities.activity_code', 'activities.name', 'activities.scheme_category', 'activities.estimated_amount', 'funds.name as fund_name', 'sansads.number as sansad_number')->get();
         $abandoned = $items->where('item_type', 'Abandoned')->map(function ($r) { $r->amount = $r->amount ?: $r->estimated_amount; return $r; })->values();
         $newItems = $items->where('item_type', 'New')->values();
+        $fundLabel = $items->pluck('fund_name')->filter()->unique()->implode(', ');
         $pdf = PdfService::make('pdf.supplementary_template', [
-            'gp' => $gp, 'fy' => $fy, 'plan' => $plan, 'abandoned' => $abandoned, 'newItems' => $newItems,
+            'gp' => $gp, 'fy' => $fy, 'plan' => $plan, 'abandoned' => $abandoned, 'newItems' => $newItems, 'fundLabel' => $fundLabel,
             'abandonedTotal' => (float) $abandoned->sum('amount'), 'newTotal' => (float) $newItems->sum('amount'), 'generatedAt' => now(),
         ]);
         return PdfService::download($pdf, 'Supplementary-Plan-' . $plan->plan_number . '.pdf');
@@ -387,7 +389,7 @@ class SupplementaryController extends Controller
             'scheme_category' => $data['scheme_category'] ?? null, 'estimated_amount' => $data['amount'], 'location' => $data['location'] ?? null,
             'status' => StatusEngine::DRAFT, 'supplementary_plan_id' => $planId, 'created_by' => $actor->id, 'created_at' => now(), 'updated_at' => now(),
         ]);
-        return DB::table('supplementary_items')->insertGetId(['plan_id' => $planId, 'activity_id' => $actId, 'item_type' => 'New', 'name' => $data['name'], 'fund_id' => $data['fund_id'], 'sansad_id' => $data['sansad_id'], 'amount' => $data['amount'], 'remarks' => null, 'created_at' => now(), 'updated_at' => now()]);
+        return DB::table('supplementary_items')->insertGetId(['plan_id' => $planId, 'activity_id' => $actId, 'item_type' => 'New', 'name' => $data['name'], 'fund_id' => $data['fund_id'], 'sansad_id' => $data['sansad_id'], 'amount' => $data['amount'], 'remarks' => $data['remarks'] ?? null, 'created_at' => now(), 'updated_at' => now()]);
     }
 
     private function assertEditable(Request $request, object $plan): void
