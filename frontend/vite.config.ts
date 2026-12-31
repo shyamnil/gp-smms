@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0',
       port: 3000,
       strictPort: true,
-      allowedHosts: ['.freebuff.site', '.agent37.app'],
+      allowedHosts: ['.freebuff.site', '.agent37.app', 'gp-smms.onrender.com'],
       proxy: {
         '/api': { target, changeOrigin: true },
         '/uploads': { target, changeOrigin: true },
