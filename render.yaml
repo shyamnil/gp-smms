@@ -1,25 +1,4 @@
 services:
-  - type: pserv
-    name: gp-smms-mysql
-    runtime: image
-    image:
-      url: docker.io/library/mysql:8.0
-    region: oregon
-    plan: standard
-    envVars:
-      - key: MYSQL_DATABASE
-        value: gp_smms
-      - key: MYSQL_USER
-        value: gp_smms
-      - key: MYSQL_PASSWORD
-        generateValue: true
-      - key: MYSQL_ROOT_PASSWORD
-        generateValue: true
-    disk:
-      name: mysql-data
-      mountPath: /var/lib/mysql
-      sizeGB: 10
-
   - type: web
     name: gp-smms-api
     runtime: docker
@@ -28,7 +7,7 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     region: oregon
-    plan: starter
+    plan: free
     healthCheckPath: /up
     envVars:
       - key: APP_NAME
@@ -46,21 +25,17 @@ services:
       - key: DB_CONNECTION
         value: mysql
       - key: DB_HOST
-        fromService:
-          name: gp-smms-mysql
-          type: pserv
-          property: host
+        sync: false
       - key: DB_PORT
-        value: "3306"
+        value: "4000"
       - key: DB_DATABASE
         value: gp_smms
       - key: DB_USERNAME
-        value: gp_smms
+        sync: false
       - key: DB_PASSWORD
-        fromService:
-          name: gp-smms-mysql
-          type: pserv
-          envVarKey: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_ATTR_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
       - key: SESSION_DRIVER
         value: file
       - key: SESSION_ENCRYPT
@@ -75,7 +50,3 @@ services:
         value: file
       - key: QUEUE_CONNECTION
         value: database
-    disk:
-      name: uploads
-      mountPath: /var/www/html/storage/app/public
-      sizeGB: 5
